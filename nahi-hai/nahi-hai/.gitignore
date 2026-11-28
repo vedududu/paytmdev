@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pt
+recordings/
+data/*.db
+data/visits.csv
+data/transcripts.csv
+data/understand_cache.json
+.venv/
