@@ -34,9 +34,9 @@ Keep everything simple. **Feature freeze at 1:30 PM Sunday** (after Phase 10). N
 | 7 | Event alerts: DY Patil match → restock alert + Hindi voice | Alert card + Sarvam voice plays | ✅ passed (Bulbul v3, voice "shubh") |
 | 8 | **Honest SOLD/LOST:** per item, the shopkeeper's "nahi hai" decides LOST (not the payment), so cash sales are not counted as lost. Also keep the quantity ("do Maggi" = 2) | `test_understand.py` + `test_outcome.py` pass; live: "Pepsi hai? Nahi hai. Kurkure de do." + ₹20 payment → Pepsi LOST, Kurkure SOLD; "Diet Coke hai? Nahi hai." → LOST | ✅ passed (10/10 + 8/8 tests; live: Pepsi LOST + Kurkure SOLD, Diet Coke LOST) |
 | 9 | **Story screens:** tabs named after the story (At the counter → Merchant app → Paytm office → How Paytm earns). New tab 4 = the closing "slide": 4 ways Paytm earns, why Paytm wins (1.64 cr merchants on Paytm devices, AI Soundbox rolling out), privacy, API cost per shop, counted vs. estimated misses | `test_app.py` passes; all 4 tabs checked by eye | ✅ passed (test_app 20/20; 4 tabs checked by eye) |
-| 10 | **Small money touches** (skip if late): "Paytm partner supplier · 5% off" on Order karo, "Paytm stock loan" button on the match alert, campaign line on the Vashi Pepsi Black story | `test_app.py` passes; checked by eye | ⬜ 1:15–1:30 |
+| 10 | **Small money touches** (skip if late): "Paytm partner supplier · 5% off" on Order karo, "Paytm stock loan" button on the match alert, campaign line on the Vashi Pepsi Black story | `test_app.py` passes; checked by eye | ✅ done (+ plain-English merchant page, live India map, sector/product picker) |
 | 11 | **Run-throughs + pitch script:** DEMO.md updated with what to say on each tab + judge Q&A | Full run-through works twice in a row | ⬜ 1:30–2:15 |
-| 12 | **Ship:** record one run as a backup video, commit + push, `reset_demo.py`, submit | Submitted by 2:45 PM | ⬜ 2:15–2:45 |
+| 12 | **Ship:** record one run as a backup video, commit + push, `reset_demo.py`, submit | Submitted by 2:45 PM | ✅ submitted 29 Nov before 3 PM |
 
 ## Sunday timeline
 - 11:45 → Phase 8 · 12:30 → Phase 9 · 1:15 → Phase 10
