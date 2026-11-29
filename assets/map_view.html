@@ -82,18 +82,20 @@ function roll(id, to, render) {
 }
 
 // ---- map ----
-const INDIA = { center: [22.6, 79.5], zoom: 5 };
+const INDIA = { center: [21.8, 80.5], zoom: 4.5 };
 let start = INDIA;
 try { const s = JSON.parse(sessionStorage.getItem("bs_view")); if (s) start = s; } catch (e) {}
-const map = L.map("map", { zoomControl: true, attributionControl: true }).setView(start.center, start.zoom);
+const map = L.map("map", { zoomControl: true, attributionControl: true, zoomSnap: 0.25 })
+  .setView(start.center, start.zoom);
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
 L.tileLayer(ESRI + "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
   { attribution: "Tiles © Esri", maxZoom: 16 }).addTo(map);
 L.tileLayer(ESRI + "World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
 
 const maxLost = Math.max(1, ...SHOPS.map(s => s.lost));
-L.heatLayer(SHOPS.filter(s => s.lost > 0).map(s => [s.lat, s.lon, s.lost / maxLost]),
-  { radius: 32, blur: 22, maxZoom: 13, minOpacity: 0.25,
+// square root: a few very bad shops don't drown out the rest; strong enough to read at India zoom
+L.heatLayer(SHOPS.filter(s => s.lost > 0).map(s => [s.lat, s.lon, Math.sqrt(s.lost / maxLost)]),
+  { radius: 30, blur: 20, maxZoom: 8, minOpacity: 0.35,
     gradient: { 0.2: "#CCE3FD", 0.4: "#84B9F3", 0.6: "#338CED", 0.8: "#2370CD", 1.0: "#0E3D7E" } }).addTo(map);
 
 SHOPS.forEach(s => {
