@@ -28,9 +28,18 @@ checks.append(("Brand Gap Report: Pepsi Black worst in Vashi", table.iloc[0]["ar
 from streamlit.testing.v1 import AppTest  # noqa: E402
 at = AppTest.from_string("import ui, page_paytm\nui.apply_theme()\npage_paytm.render()", default_timeout=60).run()
 checks.append(("Paytm screen loads without errors", not at.exception))
-for story in list(FOCUS)[1:]:
-    at.get("button_group")[0].set_value(story).run()
-    checks.append((f"Screen works on story '{story}'", not at.exception))
+checks.append(("No product name shown before a product is picked",
+               not any("Pepsi Black" in m.value for m in at.markdown)))
+at.selectbox[0].set_value("Pepsi Black").run()
+checks.append(("Picking Pepsi Black shows its Brand Gap Report + campaign check", not at.exception
+               and any("Brand Gap Report · Pepsi Black" in m.value for m in at.markdown)
+               and any("Campaign check" in m.value for m in at.markdown)))
+for sector in ["Pharmacy", "Hardware & electricals", "FMCG"]:
+    at.get("button_group")[0].set_value(sector).run()
+    ok_ = not at.exception and len(at.selectbox[0].options) > 0
+    checks.append((f"Sector '{sector}' lists its products", ok_))
+at.selectbox[0].set_value("Maggi").run()
+checks.append(("Picking a product inside a sector works", not at.exception))
 
 for name, ok in checks:
     print(f"{'PASS' if ok else 'FAIL'}  {name}")

@@ -80,6 +80,42 @@ def shop_points(demand, shops):
     return s
 
 
+def sector_of(category):
+    for sector, cats in config.SECTORS.items():
+        if category in cats:
+            return sector
+    return "Other"
+
+
+def catalog(demand):
+    """All products as rows (sector, category, product), sorted sector -> category -> product."""
+    t = demand[["category", "product"]].drop_duplicates().copy()
+    t["sector"] = t["category"].map(sector_of)
+    order = {s: i for i, s in enumerate(config.SECTORS)}
+    cat_order = {c: i for i, c in enumerate(config.CATEGORIES)}
+    t["_s"], t["_c"] = t["sector"].map(order), t["category"].map(cat_order).fillna(99)
+    return t.sort_values(["_s", "_c", "product"])[["sector", "category", "product"]].reset_index(drop=True)
+
+
+def pick(demand, sector=None, product=None):
+    """Demand rows for one sector and/or one product (None = all)."""
+    d = demand
+    if sector and sector != "All":
+        d = d[d["category"].isin(config.SECTORS.get(sector, []))]
+    if product:
+        d = d[d["product"] == product]
+    return d
+
+
+def map_payload(demand, shops):
+    """One dict per shop (for the in-browser map): where it is + asked / missed / rupees for the current pick."""
+    g = demand.groupby("shop_id").agg(asked=("asked", "sum"), lost=("lost", "sum"), rupees=("rupees_lost", "sum"))
+    s = shops.merge(g, left_on="shop_id", right_index=True, how="left").fillna({"asked": 0, "lost": 0, "rupees": 0})
+    return [{"id": int(r.shop_id), "name": r.name, "area": r.area, "lat": round(float(r.lat), 5),
+             "lon": round(float(r.lon), 5), "asked": int(r.asked), "lost": int(r.lost), "rupees": int(r.rupees),
+             "live": int(r.shop_id) == LIVE_SHOP_ID} for r in s.itertuples()]
+
+
 def campaign_check(demand, shops, c=None):
     """Did the brand's campaign create demand in its area? Asks per shop per day there vs. everywhere else."""
     c = c or config.CAMPAIGN

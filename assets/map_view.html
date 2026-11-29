@@ -1,0 +1,153 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<style>
+  :root { --navy:#002E6E; --cyan:#00BAF2; --ink:#102A43; --muted:#5B7083; --line:#DCE8F2; --bg:#F3F8FC; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Source Sans Pro", "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+         color:var(--ink); background:transparent; }
+  .scope { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 10px; font-size:0.95rem; color:var(--muted); }
+  .scope b { color:var(--navy); }
+  .clear { border:1px solid var(--line); background:#fff; color:var(--navy); border-radius:999px; padding:3px 12px;
+           font-size:0.85rem; cursor:pointer; }
+  .clear:hover { border-color:var(--cyan); }
+  .metrics { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; margin-bottom:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px 18px; }
+  .label { font-size:0.88rem; color:var(--muted); }
+  .value { font-size:2rem; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums;
+           display:inline-block; transition: transform .25s ease, color .25s ease; }
+  .value.bump { transform: translateY(-3px); color:var(--cyan); }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .chip { border:1px solid var(--line); background:#fff; color:var(--navy); border-radius:999px; padding:5px 14px;
+          font-size:0.88rem; cursor:pointer; }
+  .chip:hover, .chip.on { background:var(--cyan); border-color:var(--cyan); color:#fff; }
+  .row { display:grid; grid-template-columns: 1.25fr 1fr; gap:14px; }
+  #map { height: 440px; border-radius:14px; }
+  .mapcard { padding:8px; }
+  .hint { font-size:0.82rem; color:var(--muted); margin:6px 4px 0; }
+  table { width:100%; border-collapse:collapse; font-size:0.92rem; font-variant-numeric:tabular-nums; }
+  th { text-align:left; color:var(--muted); font-weight:600; padding:6px 8px; border-bottom:1px solid var(--line); }
+  td { padding:7px 8px; border-bottom:1px solid var(--line); }
+  td.n, th.n { text-align:right; }
+  tr.area { cursor:pointer; }
+  tr.area:hover td { background:#EEF8FD; }
+  h3 { margin:2px 0 8px; color:var(--navy); font-size:1.1rem; }
+  .tablewrap { max-height: 400px; overflow:auto; }
+  .live-label { background:#E67814; color:#fff; font-weight:700; border:none; box-shadow:none; font-size:11px; padding:1px 6px; }
+</style>
+</head>
+<body>
+<div class="scope"><span id="scope">Showing <b>everything in the map view</b></span>
+  <button class="clear" id="clear" hidden>✕ Clear selection</button></div>
+<div class="metrics">
+  <div class="card"><div class="label">Shops</div><div class="value" id="m_shops">0</div></div>
+  <div class="card"><div class="label">Customers turned away</div><div class="value" id="m_lost">0</div></div>
+  <div class="card"><div class="label">Untapped revenue (approx.)</div><div class="value" id="m_rupees">₹0</div></div>
+  <div class="card"><div class="label">Asks that couldn't be served</div><div class="value" id="m_pct">0%</div></div>
+</div>
+<div class="chips" id="chips"></div>
+<div class="row">
+  <div class="card mapcard"><div id="map"></div>
+    <div class="hint">Zoom or drag: the numbers follow the map. Click a shop to see just that shop.
+      Darker blue = more customers turned away · orange = the live shop from tab 1.</div></div>
+  <div class="card"><h3 id="tabletitle">Areas in view</h3>
+    <div class="tablewrap"><table><thead><tr><th>Area</th><th class="n">Shops</th><th class="n">Turned away</th>
+      <th class="n">% unmet</th><th class="n">Untapped ₹</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</div>
+<script>
+const SHOPS = __SHOPS__;
+const AREAS = __AREAS__;   // {area: [lat, lon]}
+const fmt = n => Math.round(n).toLocaleString("en-IN");
+let selected = null;
+
+// ---- rolling numbers ----
+const shown = {};
+function roll(id, to, render) {
+  const el = document.getElementById(id);
+  const from = shown[id] ?? 0;
+  shown[id] = to;
+  if (from === to) { el.textContent = render(to); return; }
+  const t0 = performance.now(), dur = 700;
+  el.classList.add("bump");
+  function step(t) {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = render(from + (to - from) * e);
+    if (k < 1) requestAnimationFrame(step); else el.classList.remove("bump");
+  }
+  requestAnimationFrame(step);
+}
+
+// ---- map ----
+let start = { center: [19.085, 72.985], zoom: 11 };
+try { const s = JSON.parse(sessionStorage.getItem("bs_view")); if (s) start = s; } catch (e) {}
+const map = L.map("map", { zoomControl: true, attributionControl: true }).setView(start.center, start.zoom);
+const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+L.tileLayer(ESRI + "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+  { attribution: "Tiles © Esri", maxZoom: 16 }).addTo(map);
+L.tileLayer(ESRI + "World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
+
+const maxLost = Math.max(1, ...SHOPS.map(s => s.lost));
+L.heatLayer(SHOPS.filter(s => s.lost > 0).map(s => [s.lat, s.lon, s.lost / maxLost]),
+  { radius: 32, blur: 22, maxZoom: 13, minOpacity: 0.25,
+    gradient: { 0.2: "#CCE3FD", 0.4: "#84B9F3", 0.6: "#338CED", 0.8: "#2370CD", 1.0: "#0E3D7E" } }).addTo(map);
+
+SHOPS.forEach(s => {
+  const m = L.circleMarker([s.lat, s.lon], {
+    radius: s.live ? 9 : 5, color: "#fff", weight: 1,
+    fillColor: s.live ? "#E67814" : "#787878", fillOpacity: s.live ? 0.95 : 0.6 }).addTo(map);
+  m.bindTooltip(`<b>${s.name}</b><br>${s.area}<br>Turned away: ${fmt(s.lost)} · ₹${fmt(s.rupees)}`);
+  if (s.live) L.tooltip({ permanent: true, direction: "top", className: "live-label", offset: [0, -8] })
+                .setLatLng([s.lat, s.lon]).setContent("LIVE").addTo(map);
+  m.on("click", ev => { L.DomEvent.stopPropagation(ev); selected = s; update(); });
+});
+map.on("click", () => { if (selected) { selected = null; update(); } });
+map.on("moveend", () => {
+  try { const c = map.getCenter(); sessionStorage.setItem("bs_view", JSON.stringify({ center: [c.lat, c.lng], zoom: map.getZoom() })); } catch (e) {}
+  update();
+});
+document.getElementById("clear").onclick = () => { selected = null; update(); };
+
+// ---- area chips ----
+const chips = document.getElementById("chips");
+function chip(label, go) {
+  const b = document.createElement("button"); b.className = "chip"; b.textContent = label;
+  b.onclick = () => { selected = null; go(); }; chips.appendChild(b);
+}
+chip("All areas", () => map.flyTo([19.085, 72.985], 11, { duration: 0.8 }));
+Object.keys(AREAS).forEach(a => chip(a, () => map.flyTo(AREAS[a], 14, { duration: 0.8 })));
+
+// ---- numbers for what is on screen ----
+function update() {
+  const b = map.getBounds();
+  const inView = selected ? [selected] : SHOPS.filter(s => b.contains([s.lat, s.lon]));
+  const sum = k => inView.reduce((t, s) => t + s[k], 0);
+  const asked = sum("asked"), lost = sum("lost");
+  roll("m_shops", inView.length, fmt);
+  roll("m_lost", lost, fmt);
+  roll("m_rupees", sum("rupees"), v => "₹" + fmt(v));
+  roll("m_pct", asked ? 100 * lost / asked : 0, v => Math.round(v) + "%");
+  document.getElementById("scope").innerHTML = selected
+    ? `Showing one shop: <b>${selected.name}</b> (${selected.area})`
+    : `Showing <b>${inView.length === SHOPS.length ? "all shops" : "everything in the map view"}</b>`;
+  document.getElementById("clear").hidden = !selected;
+
+  const by = {};
+  inView.forEach(s => { const a = by[s.area] ??= { shops: 0, asked: 0, lost: 0, rupees: 0 };
+    a.shops++; a.asked += s.asked; a.lost += s.lost; a.rupees += s.rupees; });
+  const rows = Object.entries(by).sort((x, y) => y[1].lost - x[1].lost);
+  document.getElementById("tabletitle").textContent = selected ? "This shop" : "Areas in view";
+  document.getElementById("rows").innerHTML = rows.map(([a, v]) =>
+    `<tr class="area" data-a="${a}"><td><b>${a}</b></td><td class="n">${v.shops}</td><td class="n">${fmt(v.lost)}</td>
+     <td class="n">${v.asked ? Math.round(100 * v.lost / v.asked) : 0}%</td><td class="n">₹${fmt(v.rupees)}</td></tr>`).join("")
+    || `<tr><td colspan="5" style="color:#5B7083">No shops in this part of the map. Zoom out.</td></tr>`;
+  document.querySelectorAll("tr.area").forEach(tr =>
+    tr.onclick = () => { selected = null; map.flyTo(AREAS[tr.dataset.a], 14, { duration: 0.8 }); });
+}
+update();
+</script>
+</body>
+</html>

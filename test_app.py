@@ -76,11 +76,12 @@ for name, page in [("Merchant", "page_merchant"), ("Paytm", "page_paytm"), ("How
         ok("Merchant: stock loan offer shows", not p.exception
            and any("Pre-approved stock loan" in m.value for m in p.markdown))
     elif name == "Paytm":
-        for story in ["Vashi: Pepsi Black gap", "Kharghar: snacks run out", "Powai: premium items"]:
-            p.get("button_group")[0].set_value(story).run()
-            ok(f"Paytm: story '{story}' works", not p.exception)
-            if story.startswith("Vashi"):
-                ok("Paytm: Vashi shows the campaign check", any("Campaign check" in m.value for m in p.markdown))
+        ok("Paytm: live map view is embedded", len(p.get("iframe")) > 0)
+        p.selectbox[0].set_value("Pepsi Black").run()
+        ok("Paytm: Pepsi Black shows the campaign check", not p.exception
+           and any("Campaign check" in m.value for m in p.markdown))
+        p.get("button_group")[0].set_value("Pharmacy").run()
+        ok("Paytm: Pharmacy sector works", not p.exception)
     else:
         ok("How Paytm earns: shows the 4 ways + cost", not p.exception and len(p.metric) == 4
            and any("4 ways Paytm earns" in m.value for m in p.markdown))

@@ -50,7 +50,16 @@ LLM_MODEL = "sarvam-105b"
 UNDERSTAND_CACHE = "data/understand_cache.json"   # same sentence twice = no second API call
 # Fixed list so the merchant screen and Paytm map can group items cleanly
 CATEGORIES = ["Cold drinks", "Snacks", "Biscuits", "Chocolates", "Dairy", "Instant food",
-              "Tea & coffee", "Staples", "Personal care", "Home care", "Other"]
+              "Tea & coffee", "Staples", "Personal care", "Home care", "Medicines", "Electricals", "Hardware",
+              "Other"]
+# Categories grouped into sectors (Paytm office product picker)
+SECTORS = {
+    "FMCG": ["Cold drinks", "Snacks", "Biscuits", "Chocolates", "Dairy", "Instant food", "Tea & coffee",
+             "Staples", "Personal care", "Home care"],
+    "Pharmacy": ["Medicines"],
+    "Hardware & electricals": ["Electricals", "Hardware"],
+    "Other": ["Other"],
+}
 
 # --- Phase 4: outcome (payment yes/no -> SOLD / LOST) ---
 DB_PATH = "data/nahi_hai.db"   # the sales log (SQLite file, one row per item asked for)
@@ -76,6 +85,8 @@ PRICES = {
     "Surf Excel": 60, "Tide": 55, "Vim": 30, "Lifebuoy": 35, "Dettol": 45, "Colgate": 55, "Parachute": 90,
     "Aashirvaad": 290, "Fortune": 180, "Tata Salt": 28, "Tata Tea": 150, "Red Label": 150, "Bru": 95,
     "Protein Bar": 60, "Oat Milk": 99,
+    "Dolo 650": 30, "Crocin": 30, "ORS": 25, "Vicks VapoRub": 50, "Band-Aid": 20,
+    "LED Bulb": 99, "AA Batteries": 40, "Extension Board": 250, "Fevikwik": 10,
 }
 # --- Phase 6: Paytm view ---
 PAYTM_DB = "data/paytm_demo.db"   # 200 simulated shops (made by fake_shops.py; rebuilt if missing)
@@ -114,5 +125,6 @@ CAMPAIGN = {"brand": "Pepsi", "product": "Pepsi Black", "area": "Vashi",
 # Used when an item isn't in PRICES
 CATEGORY_PRICES = {
     "Cold drinks": 40, "Snacks": 20, "Biscuits": 20, "Chocolates": 30, "Dairy": 30, "Instant food": 14,
-    "Tea & coffee": 100, "Staples": 80, "Personal care": 50, "Home care": 50, "Other": 30,
+    "Tea & coffee": 100, "Staples": 80, "Personal care": 50, "Home care": 50, "Medicines": 30,
+    "Electricals": 80, "Hardware": 50, "Other": 30,
 }

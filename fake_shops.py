@@ -32,6 +32,11 @@ BASKET = [
     ("Dairy Milk", "Chocolates", 2, 0.08), ("Surf Excel", "Home care", 1, 0.10), ("Tata Salt", "Staples", 1, 0.05),
     ("Colgate", "Personal care", 1, 0.08), ("Pepsi Black", "Cold drinks", 0.5, 0.30),
     ("Red Bull", "Cold drinks", 0.3, 0.30),
+    # kiranas also get asked for basic medicines and small hardware
+    ("Dolo 650", "Medicines", 1.0, 0.25), ("Crocin", "Medicines", 0.8, 0.20), ("ORS", "Medicines", 0.6, 0.30),
+    ("Vicks VapoRub", "Medicines", 0.4, 0.15), ("Band-Aid", "Medicines", 0.4, 0.20),
+    ("LED Bulb", "Electricals", 0.4, 0.35), ("AA Batteries", "Electricals", 0.6, 0.20),
+    ("Extension Board", "Electricals", 0.15, 0.60), ("Fevikwik", "Hardware", 0.3, 0.30),
 ]
 
 # The stories: area -> {product: (category, asks per day, share not available)} (replaces the basket line)
