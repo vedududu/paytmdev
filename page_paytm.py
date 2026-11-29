@@ -23,7 +23,8 @@ VIEW = os.path.join(os.path.dirname(__file__), "assets", "map_view.html")
 def map_html(demand, shops):
     with open(VIEW, encoding="utf-8") as f:
         page = f.read()
-    areas = {a: [lat, lon] for a, (lat, lon, _n) in fake_shops.AREAS.items()}
+    areas = {"Mumbai": [19.075, 72.985]}   # city buttons: Mumbai (zooms to the Navi Mumbai stories) + the rest
+    areas.update({c: [lat, lon] for c, (lat, lon, _n) in fake_shops.CITIES.items()})
     return (page.replace("__SHOPS__", json.dumps(map_payload(demand, shops), ensure_ascii=False))
                 .replace("__AREAS__", json.dumps(areas)))
 
@@ -46,9 +47,10 @@ def product_picker(demand):
 
 
 def render():
-    ui.hero(3, "Paytm office", f"Where customers ask and can't buy · 200 demo shops + 1 live shop · "
-                             f"last {config.DEMO_DAYS} days · area totals only, no customer data")
     shops, demand = load()
+    ui.hero(3, "Paytm office", f"Where customers ask and can't buy · {len(shops) - 1:,} demo shops in "
+                             f"{shops['city'].nunique()} cities + 1 live shop · last {config.DEMO_DAYS} days · "
+                             f"area totals only, no customer data")
     sector, product = product_picker(demand)
     d = pick(demand, sector, product)
     what = product or ("all products" if sector == "All" else f"all {sector} products")

@@ -55,7 +55,7 @@
     <div class="hint">Zoom or drag: the numbers follow the map. Click a shop to see just that shop.
       Darker blue = more customers turned away · orange = the live shop from tab 1.</div></div>
   <div class="card"><h3 id="tabletitle">Areas in view</h3>
-    <div class="tablewrap"><table><thead><tr><th>Area</th><th class="n">Shops</th><th class="n">Turned away</th>
+    <div class="tablewrap"><table><thead><tr><th id="th_area">Area</th><th class="n">Shops</th><th class="n">Turned away</th>
       <th class="n">% unmet</th><th class="n">Untapped ₹</th></tr></thead><tbody id="rows"></tbody></table></div></div>
 </div>
 <script>
@@ -82,7 +82,8 @@ function roll(id, to, render) {
 }
 
 // ---- map ----
-let start = { center: [19.085, 72.985], zoom: 11 };
+const INDIA = { center: [22.6, 79.5], zoom: 5 };
+let start = INDIA;
 try { const s = JSON.parse(sessionStorage.getItem("bs_view")); if (s) start = s; } catch (e) {}
 const map = L.map("map", { zoomControl: true, attributionControl: true }).setView(start.center, start.zoom);
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
@@ -117,8 +118,8 @@ function chip(label, go) {
   const b = document.createElement("button"); b.className = "chip"; b.textContent = label;
   b.onclick = () => { selected = null; go(); }; chips.appendChild(b);
 }
-chip("All areas", () => map.flyTo([19.085, 72.985], 11, { duration: 0.8 }));
-Object.keys(AREAS).forEach(a => chip(a, () => map.flyTo(AREAS[a], 14, { duration: 0.8 })));
+chip("All India", () => map.flyTo(INDIA.center, INDIA.zoom, { duration: 1.0 }));
+Object.keys(AREAS).forEach(a => chip(a, () => map.flyTo(AREAS[a], 11, { duration: 1.0 })));
 
 // ---- numbers for what is on screen ----
 function update() {
@@ -135,17 +136,21 @@ function update() {
     : `Showing <b>${inView.length === SHOPS.length ? "all shops" : "everything in the map view"}</b>`;
   document.getElementById("clear").hidden = !selected;
 
+  const byCity = map.getZoom() < 10 && !selected;   // zoomed out: one row per city; zoomed in: per area
   const by = {};
-  inView.forEach(s => { const a = by[s.area] ??= { shops: 0, asked: 0, lost: 0, rupees: 0 };
-    a.shops++; a.asked += s.asked; a.lost += s.lost; a.rupees += s.rupees; });
+  inView.forEach(s => { const k = byCity ? s.city : s.area;
+    const a = by[k] ??= { shops: 0, asked: 0, lost: 0, rupees: 0, lat: 0, lon: 0 };
+    a.shops++; a.asked += s.asked; a.lost += s.lost; a.rupees += s.rupees; a.lat += s.lat; a.lon += s.lon; });
   const rows = Object.entries(by).sort((x, y) => y[1].lost - x[1].lost);
-  document.getElementById("tabletitle").textContent = selected ? "This shop" : "Areas in view";
+  document.getElementById("tabletitle").textContent = selected ? "This shop" : (byCity ? "Cities in view" : "Areas in view");
+  document.getElementById("th_area").textContent = byCity ? "City" : "Area";
   document.getElementById("rows").innerHTML = rows.map(([a, v]) =>
-    `<tr class="area" data-a="${a}"><td><b>${a}</b></td><td class="n">${v.shops}</td><td class="n">${fmt(v.lost)}</td>
+    `<tr class="area" data-lat="${v.lat / v.shops}" data-lon="${v.lon / v.shops}"><td><b>${a}</b></td>
+     <td class="n">${v.shops}</td><td class="n">${fmt(v.lost)}</td>
      <td class="n">${v.asked ? Math.round(100 * v.lost / v.asked) : 0}%</td><td class="n">₹${fmt(v.rupees)}</td></tr>`).join("")
     || `<tr><td colspan="5" style="color:#5B7083">No shops in this part of the map. Zoom out.</td></tr>`;
   document.querySelectorAll("tr.area").forEach(tr =>
-    tr.onclick = () => { selected = null; map.flyTo(AREAS[tr.dataset.a], 14, { duration: 0.8 }); });
+    tr.onclick = () => { selected = null; map.flyTo([+tr.dataset.lat, +tr.dataset.lon], byCity ? 11 : 14, { duration: 1.0 }); });
 }
 update();
 </script>

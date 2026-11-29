@@ -13,7 +13,7 @@ def top_missing(area, n):
     return a.groupby("product")["lost"].sum().sort_values(ascending=False).head(n).index.tolist()
 
 
-checks.append(("200 shops + live shop", len(shops) == 201))
+checks.append(("~1,000 shops across India + live shop", len(shops) > 900 and shops["city"].nunique() > 20))
 checks.append(("Vashi's top gap is Pepsi Black", top_missing("Vashi", 1) == ["Pepsi Black"]))
 checks.append(("Kharghar's top 3 are Maggi/Kurkure/Thums Up", set(top_missing("Kharghar", 3)) == {"Maggi", "Kurkure", "Thums Up"}))
 checks.append(("Powai's top 3 are Protein Bar/Red Bull/Oat Milk", set(top_missing("Powai", 3)) == {"Protein Bar", "Red Bull", "Oat Milk"}))

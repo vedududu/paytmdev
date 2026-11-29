@@ -24,6 +24,18 @@ AREAS = {
     "Chembur": (19.0522, 72.9005, 16), "Ghatkopar": (19.0860, 72.9081, 17),
 }
 
+# The rest of India (demo scale-up): city -> (latitude, longitude, number of shops). Shops spread across the city.
+CITIES = {
+    "Delhi": (28.6139, 77.2090, 90), "Bengaluru": (12.9716, 77.5946, 80), "Hyderabad": (17.3850, 78.4867, 60),
+    "Chennai": (13.0827, 80.2707, 60), "Kolkata": (22.5726, 88.3639, 60), "Pune": (18.5204, 73.8567, 50),
+    "Ahmedabad": (23.0225, 72.5714, 45), "Jaipur": (26.9124, 75.7873, 35), "Lucknow": (26.8467, 80.9462, 35),
+    "Surat": (21.1702, 72.8311, 30), "Kanpur": (26.4499, 80.3319, 25), "Nagpur": (21.1458, 79.0882, 25),
+    "Indore": (22.7196, 75.8577, 25), "Patna": (25.5941, 85.1376, 25), "Bhopal": (23.2599, 77.4126, 20),
+    "Chandigarh": (30.7333, 76.7794, 20), "Kochi": (9.9312, 76.2673, 20), "Guwahati": (26.1445, 91.7362, 15),
+    "Bhubaneswar": (20.2961, 85.8245, 15), "Visakhapatnam": (17.6868, 83.2185, 15),
+    "Coimbatore": (11.0168, 76.9558, 15), "Varanasi": (25.3176, 82.9739, 15),
+}
+
 # What every shop sees: (product, category, asks per day, share not available)
 BASKET = [
     ("Maggi", "Instant food", 6, 0.08), ("Parle-G", "Biscuits", 5, 0.05), ("Amul Taaza", "Dairy", 6, 0.08),
@@ -46,6 +58,8 @@ STORIES = {
                  "Thums Up": ("Cold drinks", 7, 0.40)},
     "Powai": {"Protein Bar": ("Snacks", 4, 0.80), "Red Bull": ("Cold drinks", 4, 0.70),
               "Oat Milk": ("Dairy", 3, 0.85)},
+    # fever season: everyone asks the corner shop for Dolo and ORS, most have run out
+    "Delhi": {"Dolo 650": ("Medicines", 4, 0.55), "ORS": ("Medicines", 3, 0.50)},
 }
 
 FIRST = ["Shree Ganesh", "Om Sai", "Jai Ambe", "Balaji", "Sai Krupa", "Mahalaxmi", "New Gupta", "Patel",
@@ -59,17 +73,19 @@ def build(path=config.PAYTM_DB, seed=42):
     if os.path.exists(path):
         os.remove(path)
     con = sqlite3.connect(path)
-    con.execute("CREATE TABLE shops (shop_id INTEGER PRIMARY KEY, name TEXT, area TEXT, lat REAL, lon REAL)")
+    con.execute("CREATE TABLE shops (shop_id INTEGER PRIMARY KEY, name TEXT, area TEXT, lat REAL, lon REAL, city TEXT)")
     con.execute("CREATE TABLE demand (day TEXT, shop_id INTEGER, product TEXT, category TEXT, asked INTEGER, lost INTEGER)")
 
     days = [date.today() - timedelta(days=d) for d in range(config.DEMO_DAYS - 1, -1, -1)]
     shop_id = 1
-    for area, (lat, lon, n) in AREAS.items():
+    places = [(a, "Mumbai", lat, lon, n, 0.006) for a, (lat, lon, n) in AREAS.items()] + \
+             [(c, c, lat, lon, n, 0.035) for c, (lat, lon, n) in CITIES.items()]
+    for area, city, lat, lon, n, spread in places:
         for _ in range(n):
             name = f"{rng.choice(FIRST)} {rng.choice(LAST)}"
             size = float(rng.lognormal(0, 0.3))   # busy shops vs quiet shops
-            slat, slon = lat + rng.normal(0, 0.006), lon + rng.normal(0, 0.006)
-            con.execute("INSERT INTO shops VALUES (?, ?, ?, ?, ?)", (shop_id, name, area, slat, slon))
+            slat, slon = lat + rng.normal(0, spread), lon + rng.normal(0, spread)
+            con.execute("INSERT INTO shops VALUES (?, ?, ?, ?, ?, ?)", (shop_id, name, area, slat, slon, city))
             lines = {p: (c, m, r) for p, c, m, r in BASKET}
             lines.update(STORIES.get(area, {}))
             # each shop is a bit different: some stock the story item, most don't

@@ -24,7 +24,7 @@ def _live_shop():
     """Your real counter (data/nahi_hai.db) as one more shop on the map, in Vashi."""
     lat, lon, _ = fake_shops.AREAS["Vashi"]
     shop = pd.DataFrame([{"shop_id": LIVE_SHOP_ID, "name": f"{config.SHOP_NAME} (LIVE)", "area": "Vashi",
-                          "lat": lat, "lon": lon}])
+                          "lat": lat, "lon": lon, "city": "Mumbai"}])
     try:
         log = load_all()
     except Exception:
@@ -113,7 +113,7 @@ def map_payload(demand, shops):
     s = shops.merge(g, left_on="shop_id", right_index=True, how="left").fillna({"asked": 0, "lost": 0, "rupees": 0})
     return [{"id": int(r.shop_id), "name": r.name, "area": r.area, "lat": round(float(r.lat), 5),
              "lon": round(float(r.lon), 5), "asked": int(r.asked), "lost": int(r.lost), "rupees": int(r.rupees),
-             "live": int(r.shop_id) == LIVE_SHOP_ID} for r in s.itertuples()]
+             "city": r.city, "live": int(r.shop_id) == LIVE_SHOP_ID} for r in s.itertuples()]
 
 
 def campaign_check(demand, shops, c=None):

@@ -66,7 +66,7 @@ def render():
 
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Merchants with a Paytm device", config.PAYTM_DEVICE_MERCHANTS)
-    c2.metric(f"Misses counted ({config.DEMO_DAYS} days)", f"{counted:,}", help="Demo network: 200 shops + the live shop")
+    c2.metric(f"Misses counted ({config.DEMO_DAYS} days)", f"{counted:,}", help="Demo network: shops across India + the live shop")
     c3.metric("Estimated real misses", f"≈ {est:,.0f}",
               help=f"We assume we catch only {config.CAPTURE_RATE:.0%} of real misses (mic, noise, mumbling)")
     c4.metric("API cost per talking customer", f"₹{per_customer:.2f}")
