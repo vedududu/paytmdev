@@ -42,11 +42,11 @@ def boost_words(event):
 
 
 def card_text(items, event=None):
-    """(headline, body) for the merchant screen, in Hinglish."""
+    """(headline, body) for the merchant screen, in simple English (the voice alert stays Hindi)."""
     event = event or config.EVENT
     times, cats = boost_words(event)
-    headline = f"⚡ {event['when']} {event['venue']} mein {event['title']} hai ({event['crowd']:,} log)"
-    body = f"{' aur '.join(cats).capitalize()} ki demand ~{times}x badhegi. Aaj hi stock kar lo:"
+    headline = f"⚡ {event['title']} {event['when']} at {event['venue']} · {event['crowd']:,} people"
+    body = f"Expect about {times}x the usual demand for {' and '.join(c.lower() for c in cats)}. Stock up today:"
     return headline, body
 
 

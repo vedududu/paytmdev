@@ -1,9 +1,14 @@
-"""All the knobs for Nahi Hai in one place. Change numbers here, not inside the code."""
+"""All the knobs for BlindSpot in one place. Change numbers here, not inside the code."""
 
 # --- Phase 1: visit detection ---
-CAMERA_INDEX = 0            # 0 = laptop webcam. Try 1 if you have an external camera.
+import os
+CAMERA_INDEX = int(os.getenv("NAHI_HAI_CAMERA", "0"))   # 0 = laptop webcam, 1 = external, -1 = camera off
 YOLO_MODEL = "yolov8n.pt"   # small + fast; downloads automatically the first time
 PERSON_CONFIDENCE = 0.45    # how sure YOLO must be that it's a person (0 to 1)
+YOLO_IMGSZ = 320            # in-app counter: smaller = faster (320 is ~3x faster than 640 on this laptop)
+STREAM_PORT = 8765          # in-app counter: camera video is streamed from http://localhost:8765/stream
+STREAM_FPS = 15
+START_PAUSED = True         # in-app counter starts paused (camera + mic off) until you press Start
 
 # Counter zone, as fractions of the frame (0 = left/top edge, 1 = right/bottom edge)
 ZONE_X1, ZONE_X2 = 0.25, 0.75
@@ -24,12 +29,13 @@ SAMPLE_RATE = 16000         # 16 kHz mono is what speech models like
 STT_MODEL = "saaras:v4"     # PLAN said v3; Sarvam now marks v3 "legacy". v4 also supports PRODUCT_KEYTERMS below
 STT_MODE = "translit"       # Roman letters: "bhaiya pepsi black hai?"  ("codemix" = Hindi script + English words)
 STT_LANGUAGE = "unknown"    # auto-detect (Hindi, Marathi, English...). Set "hi-IN" to force Hindi
-MIN_LOUDNESS = 0.01         # if the visit was quieter than this, nobody spoke -> skip Sarvam (saves credits)
-MAX_AUDIO_SECONDS = 28      # Sarvam's quick API takes up to 30 s, so we send the first 28 s of a visit
+SPEECH_LEVEL = 0.008        # sound louder than this counts as talking. Only talking is sent to Sarvam (never silence)
+MAX_AUDIO_SECONDS = 28      # at most this many seconds of talking per visit (Sarvam's quick API takes up to 30 s)
+MAX_VISIT_RECORD_SECONDS = 600   # safety cap: the mic stops recording after 10 min in one visit
 
 # Brand names Sarvam should listen out for (max 50). Helps it hear "Pepsi Black", not "Pepsi Blake".
 PRODUCT_KEYTERMS = [
-    "Pepsi", "Pepsi Black", "Coca-Cola", "Thums Up", "Sprite", "Limca", "Maaza", "Frooti", "Red Bull", "Sting",
+    "Pepsi", "Pepsi Black", "Coca-Cola", "Diet Coke", "Coke Zero", "Thums Up", "Sprite", "Limca", "Maaza", "Frooti", "Red Bull", "Sting",
     "Maggi", "Yippee", "Parle-G", "Good Day", "Hide & Seek", "Oreo", "Bourbon", "Marie Gold",
     "Lays", "Kurkure", "Bingo", "Haldiram", "Dairy Milk", "KitKat", "5 Star", "Munch",
     "Amul", "Amul Taaza", "Mother Dairy", "Nandini", "Britannia",
@@ -53,15 +59,16 @@ PAYMENT_GRACE_SECONDS = 5      # a payment up to 5 s after the customer leaves s
 
 # --- Phase 5: merchant screen ---
 SHOP_NAME = "Apna Kirana Store, Vashi"
-DISTRIBUTOR_NAME = "Ramesh bhai (distributor)"
+DISTRIBUTOR_NAME = "Ramesh bhai (Paytm partner supplier)"
 DISTRIBUTOR_WHATSAPP = ""      # e.g. "919812345678". Empty = WhatsApp asks who to send to
 REFRESH_SECONDS = 3            # merchant screen updates itself this often
+LIVE_UPDATES = os.getenv("NAHI_HAI_STATIC") is None   # set NAHI_HAI_STATIC=1 to freeze screens (for screenshots)
 ORDER_MULTIPLIER = 2           # order 2x what customers asked for...
 ORDER_MIN_QTY = 6              # ...but at least 6 pieces
 
 # Rough shelf prices (rupees) for "₹ lost". Matched by name, longest match first ("Pepsi Black" before "Pepsi").
 PRICES = {
-    "Pepsi Black": 40, "Pepsi": 40, "Coca-Cola": 40, "Thums Up": 40, "Sprite": 40, "Limca": 40,
+    "Pepsi Black": 40, "Pepsi": 40, "Coca-Cola": 40, "Diet Coke": 40, "Coke Zero": 40, "Thums Up": 40, "Sprite": 40, "Limca": 40,
     "Maaza": 35, "Frooti": 20, "Red Bull": 125, "Sting": 20,
     "Maggi": 14, "Yippee": 14, "Parle-G": 10, "Good Day": 30, "Hide & Seek": 30, "Oreo": 30, "Bourbon": 30,
     "Lays": 20, "Kurkure": 20, "Bingo": 20, "Haldiram": 50, "Dairy Milk": 50, "KitKat": 30, "5 Star": 20,
@@ -77,7 +84,7 @@ DEMO_DAYS = 7
 # --- Phase 7: event alert ---
 # A fixed demo event (real event search = "Phase 2 idea", not building now)
 EVENT = {
-    "title": "IPL match", "venue": "DY Patil Stadium, Nerul", "when": "Kal shaam 7:30 baje", "crowd": 45000,
+    "title": "IPL match", "venue": "DY Patil Stadium, Nerul", "when": "tomorrow, 7:30 PM", "crowd": 45000,
     "voice_intro": "नमस्ते! कल शाम डी वाई पाटिल स्टेडियम में आई पी एल मैच है, पैंतालीस हज़ार लोग आएँगे।",
     "area": "Vashi",                                # usual demand is taken from shops in this area
     "boost": {"Cold drinks": 3, "Snacks": 3},       # demand multiplier on match day, per category
@@ -86,6 +93,23 @@ EVENT = {
 TTS_MODEL = "bulbul:v3"
 TTS_SPEAKER = "shubh"          # tried priya; shubh sounded better. Others: rahul, neha, amit, ritu, ...
 ALERTS_DIR = "data/alerts"     # voice made once and saved here: replays cost nothing and work offline
+
+# --- Phase 9: "How Paytm earns" tab ---
+PAYTM_DEVICE_MERCHANTS = "1.64 crore"   # merchants paying for a Paytm device, Q2 FY27 results (Sep 2026)
+CAPTURE_RATE = 0.5          # we assume we catch only half the real misses (mic, noise, mumbling) -> estimate = counted / 0.5
+# API cost per talking customer (Sarvam prices checked 29 Nov 2026 - newest changelog rates, the higher ones)
+STT_RUPEES_PER_HOUR = 30            # Saaras speech-to-text, charged per second
+LLM_RUPEES_PER_M_INPUT = 29.28      # sarvam-105b, per 1M tokens
+LLM_RUPEES_PER_M_OUTPUT = 73.2
+AVG_TALK_SECONDS = 8                # talking sent per customer (silence is cut out)
+LLM_TOKENS_IN, LLM_TOKENS_OUT = 1000, 300   # our instructions + the sentence in; the product list out
+TALKING_CUSTOMERS_PER_DAY = 60      # a busy kirana; customers who say something at the counter
+
+# --- Phase 10: small money touches (demo offers, not real ones) ---
+PARTNER_DISCOUNT_PCT = 5    # the restock order goes to a Paytm partner supplier: shop gets 5% off
+LOAN_REPAY_DAYS = 7         # stock loan repaid automatically from Soundbox payments
+CAMPAIGN = {"brand": "Pepsi", "product": "Pepsi Black", "area": "Vashi",
+            "what": "Instagram + hoarding campaign", "since": "22 Nov"}   # made-up campaign for the demo
 
 # Used when an item isn't in PRICES
 CATEGORY_PRICES = {

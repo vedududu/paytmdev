@@ -1,0 +1,21 @@
+# Look and feel for the BlindSpot app (Paytm-style: navy + sky blue, white rounded cards)
+[theme]
+base = "light"
+primaryColor = "#00BAF2"
+backgroundColor = "#F3F8FC"
+secondaryBackgroundColor = "#EAF6FD"
+textColor = "#102A43"
+linkColor = "#0070C9"
+font = "'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif"
+headingFont = "'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif"
+baseRadius = "0.75rem"
+buttonRadius = "full"
+borderColor = "#DCE8F2"
+dataframeHeaderBackgroundColor = "#EAF6FD"
+showWidgetBorder = true
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

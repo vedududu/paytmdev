@@ -80,6 +80,20 @@ def shop_points(demand, shops):
     return s
 
 
+def campaign_check(demand, shops, c=None):
+    """Did the brand's campaign create demand in its area? Asks per shop per day there vs. everywhere else."""
+    c = c or config.CAMPAIGN
+    d = demand[demand["product"] == c["product"]]
+    n = shops.groupby("area")["shop_id"].count()
+    there = d[d["area"] == c["area"]]
+    rest = d[d["area"] != c["area"]]
+    rate_there = there["asked"].sum() / max(n.get(c["area"], 1), 1) / config.DEMO_DAYS
+    rate_rest = rest["asked"].sum() / max(n.drop(c["area"], errors="ignore").sum(), 1) / config.DEMO_DAYS
+    unmet = 100 * there["lost"].sum() / max(there["asked"].sum(), 1)
+    return {"rate_there": rate_there, "rate_rest": rate_rest, "unmet": unmet,
+            "lost": int(there["lost"].sum()), "rupees": int(there["rupees_lost"].sum())}
+
+
 def brand_gap(demand, shops, product):
     """Brand Gap Report for one product: per-area table + one headline sentence."""
     d = demand[demand["product"] == product]

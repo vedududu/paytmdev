@@ -2,8 +2,6 @@
 
     python test_paytm.py
 """
-import os
-
 from paytm_data import FOCUS, area_table, brand_gap, filter_products, load
 
 shops, demand = load()
@@ -28,10 +26,10 @@ table, headline = brand_gap(demand, shops, "Pepsi Black")
 checks.append(("Brand Gap Report: Pepsi Black worst in Vashi", table.iloc[0]["area"] == "Vashi"))
 
 from streamlit.testing.v1 import AppTest  # noqa: E402
-at = AppTest.from_file(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paytm_app.py"), default_timeout=60).run()
+at = AppTest.from_string("import ui, page_paytm\nui.apply_theme()\npage_paytm.render()", default_timeout=60).run()
 checks.append(("Paytm screen loads without errors", not at.exception))
 for story in list(FOCUS)[1:]:
-    at.radio[0].set_value(story).run()
+    at.get("button_group")[0].set_value(story).run()
     checks.append((f"Screen works on story '{story}'", not at.exception))
 
 for name, ok in checks:

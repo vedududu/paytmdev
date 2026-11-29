@@ -83,33 +83,41 @@ def hhmmss(t):
     return datetime.fromtimestamp(t).strftime("%H:%M:%S")
 
 
-def process_visit(start, end, audio, payments):
-    """Runs in the background after a visit (so the camera window doesn't freeze):
-    speech -> text -> products -> SOLD / LOST."""
+def print_report(kind, start, text, **data):
+    """Default reporter: print to the terminal. The in-app counter passes its own reporter instead."""
+    print(f"  {text}")
+
+
+def process_visit(start, end, audio, payments, report=print_report):
+    """Runs in the background after a visit (so the camera doesn't freeze):
+    speech -> text -> products -> SOLD / LOST. Each step is sent to report(kind, start, text, **data)."""
     try:
         text = audio_to_text(audio)
     except Exception as e:
-        print(f"  Sarvam error: {e}")
+        report("error", start, f"Sarvam error: {e}")
         return
     log_transcript(start, end, text)
     if not text:
+        report("silent", start, "Nobody spoke - nothing to log")
         return
-    print(f"  HEARD ({hhmmss(start)} visit): {text}")
+    report("heard", start, f"HEARD ({hhmmss(start)} visit): {text}", heard=text)
     try:
         items = extract_products(text)
     except Exception as e:
-        print(f"  Could not read products: {e}")
+        report("error", start, f"Could not read products: {e}")
         return
-    print(f"  WANTS: {describe(items)}")
+    report("wants", start, f"WANTS: {describe(items)}", items=items)
     if not items:
         return
     # give a late payment a few seconds to arrive before deciding
     grace_end = end + config.PAYMENT_GRACE_SECONDS
     time.sleep(max(0, min(config.PAYMENT_GRACE_SECONDS, grace_end - time.time())))
     paid = payments.total_between(start, grace_end)
-    result = save_visit(start, end, text, items, paid)
-    names = ", ".join(i["product"] for i in items)
-    print(f"  RESULT: {result}  {names}" + (f"  (paid ₹{paid:g})" if paid else "  (no payment)"))
+    done = save_visit(start, end, text, items, paid)   # per item: "nahi hai" -> LOST, else SOLD
+    result = "LOST" if any(i["outcome"] == "LOST" for i in done) else "SOLD"
+    names = ", ".join(f"{i['product']} {i['outcome']}" for i in done)
+    report("result", start, f"RESULT: {names}" + (f"  (paid ₹{paid:g} on Paytm)" if paid else "  (no Paytm payment)"),
+           result=result, paid=paid, items=done)
 
 
 def start_mic(recorder):
@@ -121,15 +129,15 @@ def start_mic(recorder):
         return False
 
 
-def finish_visit(recorder, mic_on, payments, start, end, background=True):
+def finish_visit(recorder, mic_on, payments, start, end, background=True, report=print_report):
     log_visit(start, end)
     if not mic_on:
         return
     audio = recorder.stop()
     if background:
-        threading.Thread(target=process_visit, args=(start, end, audio, payments), name="visit").start()
+        threading.Thread(target=process_visit, args=(start, end, audio, payments, report), name="visit").start()
     else:
-        process_visit(start, end, audio, payments)
+        process_visit(start, end, audio, payments, report)
 
 
 def main():
@@ -197,7 +205,7 @@ def main():
             paid_now = payments.total_between(tracker.visit_start, now) if tracker.in_visit else 0
             if paid_now:
                 cv2.putText(frame, f"PAID Rs {paid_now:g} (Paytm)", (20, 80), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (80, 200, 80), 2)
-            cv2.imshow("Nahi Hai - counter camera", frame)
+            cv2.imshow("BlindSpot - counter camera", frame)
             key = cv2.waitKey(1) & 0xFF
             if key == ord("q"):
                 break

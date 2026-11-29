@@ -59,7 +59,7 @@ def yolo():
     return "yolov8n loaded"
 
 
-print("Nahi Hai setup check\n")
+print("BlindSpot setup check\n")
 check("Python packages", packages)
 check(".env Sarvam key", env_key)
 check("Webcam", webcam)

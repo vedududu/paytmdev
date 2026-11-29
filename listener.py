@@ -38,11 +38,13 @@ class MicRecorder:
 
     def _on_audio(self, data, frames, time_info, status):
         with self.lock:
-            self.chunks.append(data[:, 0].copy())
+            if self.samples < config.MAX_VISIT_RECORD_SECONDS * config.SAMPLE_RATE:   # safety cap
+                self.chunks.append(data[:, 0].copy())
+                self.samples += len(data)
 
     def start(self):
         import sounddevice as sd
-        self.chunks = []
+        self.chunks, self.samples = [], 0
         self.stream = sd.InputStream(device=find_mic(), samplerate=config.SAMPLE_RATE, channels=1,
                                      dtype="float32", callback=self._on_audio)
         self.stream.start()
@@ -68,18 +70,41 @@ def loudness(audio):
     return float(np.sqrt((slices ** 2).mean(axis=1)).max())
 
 
+USAGE = {"seconds": 0.0, "calls": 0}   # audio sent to Sarvam since the app started (shown on screen)
+
+
+def speech_only(audio):
+    """Cut out the silence and keep only the parts where someone is talking (+0.3 s around each, so
+    words aren't clipped). A 5-minute visit with 10 s of talking becomes ~10 s. Silence is never sent."""
+    sr = config.SAMPLE_RATE
+    step = int(0.03 * sr)                                  # 30 ms slices
+    n = len(audio) // step
+    if n == 0:
+        return audio[:0]
+    slices = audio[: n * step].reshape(n, step)
+    level = np.sqrt((slices ** 2).mean(axis=1))
+    threshold = max(config.SPEECH_LEVEL, 3 * float(np.percentile(level, 20)))   # adapt to background noise
+    talking = level > threshold
+    if not talking.any():
+        return audio[:0]
+    pad = 10                                               # 10 slices = 0.3 s
+    keep = np.convolve(talking.astype(int), np.ones(2 * pad + 1, dtype=int), mode="same") > 0
+    return slices[keep].reshape(-1)
+
+
 def audio_to_text(audio):
-    """Send the audio to Sarvam and return the text (or None if nobody spoke).
+    """Send only the talking parts to Sarvam and return the text (or None if nobody spoke).
     The audio file is deleted straight after, whatever happens (privacy promise)."""
     import soundfile as sf
     from sarvamai import SarvamAI
 
-    level = loudness(audio)
-    if level < config.MIN_LOUDNESS:
-        print(f"  (silent visit, loudness {level:.3f} - skipped Sarvam)")
-        return None
+    audio = speech_only(audio)
+    if len(audio) < 0.4 * config.SAMPLE_RATE:
+        return None   # nobody spoke: no API call, no cost
 
     audio = audio[: int(config.MAX_AUDIO_SECONDS * config.SAMPLE_RATE)]
+    USAGE["seconds"] += len(audio) / config.SAMPLE_RATE
+    USAGE["calls"] += 1
     os.makedirs("recordings", exist_ok=True)
     path = os.path.join("recordings", datetime.now().strftime("visit_%H%M%S_%f.wav"))
     sf.write(path, audio, config.SAMPLE_RATE, subtype="PCM_16")

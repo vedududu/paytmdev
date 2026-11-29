@@ -1,9 +1,21 @@
-# Nahi Hai
+# BlindSpot
 
-Catches every "nahi hai" at a kirana counter (camera + voice + Paytm payments) and turns it into
+Sees the sales a shop never knew it missed. Catches every "nahi hai" at a kirana counter (camera + voice + Paytm payments) and turns it into
 restock tips for the merchant and a demand map for Paytm. Built for the Paytm Build for India AI Hackathon.
 
-See `PLAN.md` for the phases.
+See `PLAN.md` for the phases and `DEMO.md` for the demo run-through.
+
+## Run the demo
+```
+.venv\Scripts\python.exe reset_demo.py     (clean screens; old data goes to data/backup_*)
+start_demo.bat                             (or double-click it)
+```
+One app in the browser (`app.py`), 3 tabs: **1 · Counter** (live camera + step-by-step result),
+**2 · Merchant** (what to stock, Order karo, match alert with Hindi voice), **3 · Paytm view** (map + Brand Gap Report).
+Camera off / no webcam: set `NAHI_HAI_CAMERA=-1` and use the **Simulate customer** button.
+`python test_app.py` checks the whole app (camera off, no credits).
+
+The phase sections below are how each part was built and tested on its own.
 
 ## Setup (Windows)
 ```
@@ -28,35 +40,32 @@ python listener.py          (mic only: speak, press Enter, see the text)
 python visit_detector.py    (mic turns on at VISIT START, text prints after VISIT END)
 ```
 Audio is deleted right after Sarvam reads it. Text is saved to `data/transcripts.csv`.
-If it says "silent visit" while you spoke, lower `MIN_LOUDNESS` in `config.py`.
+Only the talking parts are sent (silence is cut out, max 28 s per visit). If your speech isn't picked up,
+lower `SPEECH_LEVEL` in `config.py`. `python test_speech_only.py` checks the silence cutting.
 
 ## Phase 3: understand (text → products)
 ```
-python test_understand.py                 (6 sample sentences; free after the first run)
+python test_understand.py                 (10 sample sentences; free after the first run)
 python understand.py "black wala Pepsi hai?"
 ```
 `visit_detector.py` now also prints `WANTS: Pepsi Black (Cold drinks)` after each visit.
 
 ## Phase 4: SOLD or LOST
-In the camera window, press `p` = "Paytm payment received ₹20" (stands in for the Soundbox payment signal).
-Payment during the visit (or up to 5 s after) → **SOLD**. No payment → **LOST**.
+Decided **per item** (Phase 8): the shopkeeper said **"nahi hai"** for it → **LOST**. Otherwise → **SOLD**
+(paid on Paytm during the visit or up to 5 s after; no Paytm payment = cash sale, still SOLD, not lost).
+The 💳 button / `p` key = "Paytm payment received ₹20" (stands in for the Soundbox payment signal).
+Quantity is kept too ("do Maggi" = 2), so ₹ lost and order sizes count pieces.
 ```
 python test_outcome.py      (quick check, no camera/mic/credits)
 python outcome.py           (show the last 20 rows of the log, data/nahi_hai.db)
 ```
 
-## Phase 5: merchant screen
-Two terminals:
-```
-.venv\Scripts\python.exe visit_detector.py
-.venv\Scripts\python.exe -m streamlit run merchant_app.py
-```
-The screen (browser opens itself) shows missed items, ₹ lost and a live counter, updating every 3 s.
+## Phase 5: merchant screen (now tab 2 of the app)
+The screen shows missed items, ₹ lost and a live counter, updating every 3 s.
 "Order karo" drafts a distributor message (WhatsApp / download). Prices and shop name are in `config.py`.
 
-## Phase 6: Paytm view
+## Phase 6: Paytm view (now tab 3 of the app)
 ```
-.venv\Scripts\python.exe -m streamlit run paytm_app.py --server.port 8502
 python test_paytm.py        (checks the 3 stories + that the screen loads)
 python fake_shops.py        (rebuild the 200 demo shops; same numbers every time)
 ```
@@ -64,7 +73,7 @@ Story buttons: **Vashi** (Pepsi Black gap), **Kharghar** (snacks run out), **Pow
 Your live counter shows on the map as the orange LIVE dot in Vashi. Brand Gap Report at the bottom.
 
 ## Phase 7: event alert
-The merchant screen's top card: DY Patil match tomorrow → what to stock extra.
+The navy banner on the Merchant tab: DY Patil match tomorrow → what to stock extra.
 **🔊 Suno** plays the Hindi voice alert (Sarvam Bulbul); **📦 Match ka order** drafts the order.
 ```
 python events.py            (print the alert, make the voice file once)

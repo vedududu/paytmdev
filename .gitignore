@@ -6,4 +6,5 @@ data/*.db
 data/visits.csv
 data/transcripts.csv
 data/understand_cache.json
+data/backup_*/
 .venv/
