@@ -135,12 +135,83 @@ def today_strip():
     c1.metric("Misses today", len(lost))
     c2.metric("Untapped revenue today", f"₹{int(lost['amount'].sum()):,}")
     c3.metric("Sold today", int((df["outcome"] == "SOLD").sum()))
+    if config.CLOUD:
+        c4.metric("Visits you ran", st.session_state.get("cloud_visits", 0))
+        return
     secs = int(USAGE["seconds"])
     c4.metric("Audio sent to Sarvam", f"{secs // 60}:{secs % 60:02d}",
               help=f"{USAGE['calls']} call(s) since the app started. Only talking is sent, never silence.")
 
 
+EXAMPLES = [
+    "Bhaiya, Pepsi hai? Nahi hai. Kurkure de do.",
+    "Diet Coke hai? Nahi hai.",
+    "Do Maggi aur ek Parle-G dena.",
+    "Dolo 650 milega? Nahi hai bhaiya, khatam ho gaya.",
+    "Black wala Pepsi hai kya? Nahi hai. Thums Up de do.",
+]
+
+
+def run_typed_visit(text, paid):
+    """Online demo: run what the customer 'said' through the same pipeline as a real visit (no mic needed)."""
+    import time
+    from outcome import price_of
+    from payments import PaymentFeed
+    from visit_detector import process_visit
+    now = time.time()
+    start, end = now - 20, now - config.PAYMENT_GRACE_SECONDS - 1   # visit already over: no waiting
+    feed = PaymentFeed()
+    if paid:
+        feed.record(config.DEMO_PAYMENT_AMOUNT, start + 5)
+    v = {"start": start, "end": end, "stage": "hearing", "mic": True}
+
+    def report(kind, _start, msg, **data):
+        if kind == "heard":
+            v.update(heard=data["heard"], stage="understanding")
+        elif kind == "wants":
+            v.update(items=data["items"], stage="deciding" if data["items"] else "done")
+            if not data["items"]:
+                v["note"] = "No product asked for"
+        elif kind == "result":
+            v.update(result=data["result"], paid=data["paid"], stage="done", items=data["items"],
+                     rupees_lost=sum(price_of(i["product"], i["category"]) * i.get("qty", 1)
+                                     for i in data["items"] if i["outcome"] == "LOST"))
+        else:
+            v.update(stage="done", note=msg)
+
+    process_visit(start, end, audio=text, payments=feed, report=report)
+    return v
+
+
+def render_cloud():
+    """Online version of tab 1: no camera or mic on a server, so you type what was said at the counter."""
+    ui.hero(1, "At the counter", "Online demo: type what was said at the counter. On a shop's Paytm Soundbox "
+                                 "this comes from the mic, and the shopkeeper does nothing.")
+    used = st.session_state.setdefault("cloud_visits", 0)
+    left, right = st.columns([1.2, 1], gap="large")
+    with left, st.container(key="card_camera"):
+        st.markdown("### A customer at the counter")
+        example = st.selectbox("Pick an example", EXAMPLES, index=0)
+        text = st.text_area("What was said (Hinglish is fine)", example, height=90, key=f"said_{example}")
+        paid = st.checkbox(f"Customer paid ₹{config.DEMO_PAYMENT_AMOUNT} on Paytm", value=True)
+        left_n = config.CLOUD_MAX_VISITS - used
+        if st.button("▶ Run this visit", type="primary", disabled=left_n <= 0 or not text.strip()):
+            with st.spinner("Sarvam is reading what was said..."):
+                st.session_state["cloud_visit"] = run_typed_visit(text, paid)
+            st.session_state["cloud_visits"] = used + 1
+            st.rerun()
+        st.caption(f"{max(left_n, 0)} visit(s) left in this online demo. Same sentence twice = no new AI call.")
+    with right, st.container(key="card_visit"):
+        st.markdown("### Last customer")
+        ui.tiles(pipeline(st.session_state.get("cloud_visit")))
+    today_strip()
+    st.caption("Privacy: counts people, never recognises faces · mic only during a visit · "
+               "audio deleted after reading · only product names are kept.")
+
+
 def render():
+    if config.CLOUD:
+        return render_cloud()
     ui.hero(1, "At the counter", "Camera + mic catch every “nahi hai” on their own. The shopkeeper does nothing.")
     engine = get_engine()
     left, right = st.columns([1.2, 1], gap="large")

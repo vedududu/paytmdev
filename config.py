@@ -2,7 +2,9 @@
 
 # --- Phase 1: visit detection ---
 import os
-CAMERA_INDEX = int(os.getenv("NAHI_HAI_CAMERA", "0"))   # 0 = laptop webcam, 1 = external, -1 = camera off
+CLOUD = os.getenv("BLINDSPOT_CLOUD") is not None   # set by deploy/streamlit_app.py: no camera/mic, typed visits
+CLOUD_MAX_VISITS = 10       # online demo: typed visits per browser session (caps Sarvam spend from the public link)
+CAMERA_INDEX = int(os.getenv("NAHI_HAI_CAMERA", "-1" if CLOUD else "0"))   # 0 = webcam, 1 = external, -1 = off
 YOLO_MODEL = "yolov8n.pt"   # small + fast; downloads automatically the first time
 PERSON_CONFIDENCE = 0.45    # how sure YOLO must be that it's a person (0 to 1)
 YOLO_IMGSZ = 320            # in-app counter: smaller = faster (320 is ~3x faster than 640 on this laptop)

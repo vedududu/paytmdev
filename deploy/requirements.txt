@@ -1,0 +1,8 @@
+# Online demo only (Streamlit Community Cloud). No camera AI / mic packages: the server has no camera or mic.
+# The laptop demo uses the requirements.txt in the repo root.
+streamlit==1.67.0
+sarvamai==0.1.50
+python-dotenv==1.2.4
+numpy==2.5.5
+pandas==3.1.1
+soundfile==0.14.0

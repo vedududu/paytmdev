@@ -91,8 +91,8 @@ def print_report(kind, start, text, **data):
 def process_visit(start, end, audio, payments, report=print_report):
     """Runs in the background after a visit (so the camera doesn't freeze):
     speech -> text -> products -> SOLD / LOST. Each step is sent to report(kind, start, text, **data)."""
-    try:
-        text = audio_to_text(audio)
+    try:   # audio can also be typed text (online demo has no mic)
+        text = audio.strip() if isinstance(audio, str) else audio_to_text(audio)
     except Exception as e:
         report("error", start, f"Sarvam error: {e}")
         return
