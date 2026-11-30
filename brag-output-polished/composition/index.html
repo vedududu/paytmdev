@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080"><title>BlindSpot</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+:root{--navy:#002E6E;--cyan:#00BAF2;--ink:#102A43;--muted:#5B7083;--line:#DCE8F2;--good:#0E9F6E;--bad:#D92D20;--bg:#F4F8FC}
+*{box-sizing:border-box}
+body{margin:0;background:#002E6E;font-family:"Segoe UI",Inter,Arial,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#002E6E}
+.clip{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.dark{background:radial-gradient(1200px 700px at 30% 20%,#00468F 0%,#002E6E 60%,#001F4D 100%);color:#fff}
+.light{background:var(--bg)}
+.abs{position:absolute}
+.big{font-size:120px;font-weight:800;letter-spacing:-2px;line-height:1.05}
+.eyebrow{font-size:30px;font-weight:600;color:var(--cyan);letter-spacing:1px}
+.card{background:#fff;border:2px solid var(--line);border-radius:28px;box-shadow:0 18px 50px rgba(0,46,110,.10)}
+.pill{display:inline-block;padding:14px 32px;border-radius:999px;font-size:30px;font-weight:700}
+.btn{display:inline-block;padding:22px 44px;border-radius:18px;font-size:36px;font-weight:700;background:var(--navy);color:#fff}
+.tile{width:520px;height:150px;padding:28px 34px;display:block}
+.tile .k{font-size:26px;color:var(--muted);font-weight:600}
+.tile .v{font-size:36px;font-weight:800;color:var(--navy);margin-top:6px}
+.lab{font-size:30px;font-weight:700;color:var(--muted)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="32.2">
+
+<section id="s1" class="clip dark" data-start="0" data-duration="4.1">
+  <div class="abs eyebrow" style="left:160px;top:150px">KIRANA COUNTER</div>
+  <div id="b1" class="abs card" style="left:160px;top:250px;padding:44px 64px"><span class="big" style="font-size:96px;color:var(--navy)">Bhaiya, Pepsi Black hai?</span></div>
+  <div id="b2" class="abs" style="right:160px;top:520px;padding:44px 80px;border-radius:28px;background:#D92D20"><span class="big" style="font-size:150px;color:#fff">Nahi hai.</span></div>
+  <div id="sale" class="abs" style="left:160px;top:830px;font-size:56px;font-weight:700;color:#fff"><span id="sale-amt" style="color:#00BAF2">Rs 40 sale</span> <span style="opacity:.8">gone. Nobody records it.</span></div>
+</section>
+
+<section id="s2" class="clip dark" data-start="4.1" data-duration="3.2">
+  <div id="s2a" class="abs big" style="left:160px;top:300px;width:1500px">Shops never know the sales they <span style="color:var(--cyan)">missed.</span></div>
+  <div id="s2b" class="abs" style="left:160px;top:700px;display:flex;align-items:center;gap:28px">
+    <svg width="96" height="96" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="12" fill="#00BAF2"/><circle cx="24" cy="24" r="11" stroke="#fff" stroke-width="4" fill="none"/><circle cx="24" cy="24" r="4" fill="#fff"/></svg>
+    <span style="font-size:96px;font-weight:800;color:#fff">Blind<span style="color:var(--cyan)">Spot</span></span></div>
+</section>
+
+<section id="s3" class="clip light" data-start="7.3" data-duration="8.9">
+  <div class="abs eyebrow" style="left:140px;top:90px;color:var(--navy)">1 · COUNTER</div>
+  <div id="c-pill" class="abs pill" style="left:140px;top:150px;background:#E3F7FE;color:var(--navy)">Customer at counter · mic ON</div>
+  <div id="c-t1" class="abs card tile" style="left:140px;top:290px"><div class="k">Camera</div><div class="v">Counts people, never faces</div></div>
+  <div id="c-t2" class="abs card tile" style="left:140px;top:470px"><div class="k">Mic</div><div class="v">On only during a visit</div></div>
+  <div id="c-t3" class="abs card tile" style="left:140px;top:650px"><div class="k">Sarvam heard · wants</div><div class="v">Pepsi Black</div></div>
+  <div id="c-sold" class="abs card" style="left:760px;top:290px;width:1020px;height:300px;padding:44px 56px;border-color:var(--good);background:#ECFDF3">
+    <div class="lab">Ek Maggi dena. Paytm payment Rs 20 received</div>
+    <div style="font-size:110px;font-weight:800;color:var(--good);margin-top:20px">SOLD</div></div>
+  <div id="c-lost" class="abs card" style="left:760px;top:640px;width:1020px;height:300px;padding:44px 56px;border-color:var(--bad);background:#FEF3F2">
+    <div class="lab">"Nahi hai." No payment came</div>
+    <div style="font-size:110px;font-weight:800;color:var(--bad);margin-top:20px">LOST · Rs 40</div></div>
+</section>
+
+<section id="s4" class="clip light" data-start="16.2" data-duration="2.5">
+  <div class="abs eyebrow" style="left:140px;top:110px;color:var(--navy)">2 · MERCHANT</div>
+  <div id="m-list" class="abs card" style="left:140px;top:200px;width:900px;height:640px;padding:48px 56px">
+    <div style="font-size:48px;font-weight:800;color:var(--navy)">Kya stock karein</div>
+    <div style="margin-top:44px;display:flex;justify-content:space-between;font-size:44px;font-weight:700;border-bottom:2px solid var(--line);padding-bottom:26px"><span>Pepsi Black</span><span style="color:var(--bad)">Rs 40 lost</span></div>
+    <div id="m-btn" class="btn" style="margin-top:80px;font-size:52px;padding:30px 64px">Order karo</div></div>
+  <div id="m-wa" class="abs card" style="left:1120px;top:300px;width:660px;padding:40px 48px;background:#DCF8C6;border-color:#B7E4A0">
+    <div class="lab" style="color:#2F6B3A">WhatsApp · distributor</div>
+    <div style="font-size:40px;font-weight:700;margin-top:14px;color:var(--ink)">Order drafted. One tap to send.</div></div>
+</section>
+
+<section id="s5" class="clip light" data-start="18.7" data-duration="3.3">
+  <div id="e-ban" class="abs" style="left:140px;top:230px;width:1640px;height:560px;border-radius:36px;padding:70px 80px;color:#fff;background:linear-gradient(120deg,#002E6E 0%,#00468F 70%,#0062B8 100%)">
+    <div class="eyebrow">EVENT ALERT</div>
+    <div class="big" style="font-size:96px;margin-top:20px">DY Patil match tomorrow.</div>
+    <div id="e-sub" style="font-size:64px;font-weight:700;color:var(--cyan);margin-top:14px">Stock extra.</div>
+    <div style="display:flex;gap:30px;margin-top:60px"><span id="e-b1" class="pill" style="background:#fff;color:var(--navy)">Suno · Hindi voice</span><span id="e-b2" class="pill" style="background:var(--cyan);color:var(--navy)">Match ka order</span></div>
+  </div>
+</section>
+
+<section id="s6" class="clip light" data-start="22" data-duration="4.2">
+  <div class="abs eyebrow" style="left:140px;top:90px;color:var(--navy)">3 · PAYTM VIEW</div>
+  <div id="p-map" class="abs card" style="left:140px;top:160px;width:900px;height:800px;background:#EAF2FA;overflow:hidden">
+    <div class="abs lab" style="left:40px;top:30px">Area demand</div>
+    <div id="d1" class="abs" style="left:520px;top:300px;width:190px;height:190px;border-radius:50%;background:rgba(0,186,242,.35);border:4px solid var(--cyan)"></div>
+    <div class="abs lab" style="left:555px;top:510px;color:var(--navy)">Vashi</div>
+    <div id="d2" class="abs" style="left:200px;top:560px;width:150px;height:150px;border-radius:50%;background:rgba(0,46,110,.25);border:4px solid var(--navy)"></div>
+    <div class="abs lab" style="left:190px;top:725px;color:var(--navy)">Kharghar</div>
+    <div id="d3" class="abs" style="left:300px;top:170px;width:120px;height:120px;border-radius:50%;background:rgba(0,46,110,.2);border:4px solid var(--navy)"></div>
+    <div class="abs lab" style="left:310px;top:300px;color:var(--navy)">Powai</div>
+    <div id="live" class="abs" style="left:598px;top:378px;width:34px;height:34px;border-radius:50%;background:#FF8A00;box-shadow:0 0 0 12px rgba(255,138,0,.3)"></div>
+    <div id="live-l" class="abs pill" style="left:650px;top:360px;padding:6px 20px;font-size:28px;background:#FF8A00;color:#fff">LIVE</div>
+  </div>
+  <div id="p-rep" class="abs card" style="left:1100px;top:260px;width:690px;height:600px;padding:50px 54px">
+    <div style="font-size:30px;font-weight:700;color:var(--muted)">Brand Gap Report</div>
+    <div style="font-size:84px;font-weight:800;color:var(--navy);margin-top:16px">Pepsi Black</div>
+    <div id="p-line" style="margin-top:44px;padding:28px 32px;border-radius:18px;background:#E3F7FE;font-size:38px;font-weight:700;color:var(--navy);line-height:1.3">Pepsi would pay to know this. New revenue for Paytm.</div></div>
+</section>
+
+<section id="s7" class="clip dark" data-start="26.2" data-duration="2.1">
+  <div id="pv" class="abs" style="left:160px;top:210px;font-size:80px;font-weight:800;line-height:1.35">
+    <div class="pvl">Count people, <span style="color:var(--cyan)">never faces.</span></div>
+    <div class="pvl">Mic only during a visit.</div>
+    <div class="pvl">Audio deleted after reading.</div>
+    <div class="pvl">Paytm sees area totals only.</div></div>
+</section>
+
+<section id="s8" class="clip dark" data-start="28.3" data-duration="3.9">
+  <div id="e-logo" class="abs" style="left:0;width:1920px;top:260px;display:flex;justify-content:center;align-items:center;gap:30px">
+    <svg width="130" height="130" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="12" fill="#00BAF2"/><circle cx="24" cy="24" r="11" stroke="#fff" stroke-width="4" fill="none"/><circle cx="24" cy="24" r="4" fill="#fff"/></svg>
+    <span style="font-size:140px;font-weight:800;color:#fff">Blind<span style="color:var(--cyan)">Spot</span></span></div>
+  <div id="e-tag" class="abs" style="left:0;width:1920px;top:520px;text-align:center;font-size:56px;font-weight:600;color:#fff">Sees the sales a shop never knew it missed.</div>
+  <div id="e-sm" class="abs" style="left:0;width:1920px;top:800px;text-align:center;font-size:34px;font-weight:600;color:var(--cyan)">Built for the Paytm Build for India AI Hackathon</div>
+</section>
+
+<audio id="music" data-start="0" data-duration="32.2" data-track-index="1" data-volume="0.13" src="assets/music/m.mp3"></audio>
+<audio id="vo1" data-start="0.15" data-duration="3.89" data-track-index="2" data-volume="1" src="assets/vo/v1.wav"></audio>
+<audio id="vo2" data-start="4.2" data-duration="3.01" data-track-index="2" data-volume="1" src="assets/vo/v2.wav"></audio>
+<audio id="vo3" data-start="7.4" data-duration="8.69" data-track-index="2" data-volume="1" src="assets/vo/v3.wav"></audio>
+<audio id="vo4" data-start="16.3" data-duration="2.27" data-track-index="2" data-volume="1" src="assets/vo/v4.wav"></audio>
+<audio id="vo5" data-start="18.8" data-duration="3.14" data-track-index="2" data-volume="1" src="assets/vo/v5.wav"></audio>
+<audio id="vo6" data-start="22.1" data-duration="3.76" data-track-index="2" data-volume="1" src="assets/vo/v6.wav"></audio>
+<audio id="vo7" data-start="26.3" data-duration="1.8" data-track-index="2" data-volume="1" src="assets/vo/v7.wav"></audio>
+<audio id="vo8" data-start="28.4" data-duration="3.0" data-track-index="2" data-volume="1" src="assets/vo/v8.wav"></audio>
+<audio id="sx1" data-start="1.7" data-duration="1" data-track-index="3" data-volume="0.5" src="assets/error_005.ogg"></audio>
+<audio id="sx2" data-start="13.0" data-duration="1" data-track-index="3" data-volume="0.4" src="assets/select_008.ogg"></audio>
+<audio id="sx3" data-start="14.5" data-duration="1" data-track-index="3" data-volume="0.4" src="assets/error_005.ogg"></audio>
+<audio id="sx4" data-start="17.5" data-duration="1" data-track-index="3" data-volume="0.5" src="assets/click_002.ogg"></audio>
+<audio id="sx5" data-start="28.4" data-duration="1" data-track-index="3" data-volume="0.4" src="assets/bong_001.ogg"></audio>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+const E="power3.out";
+tl.from("#b1",{x:-80,autoAlpha:0,duration:.5,ease:E},.3)
+  .from("#b2",{scale:.85,autoAlpha:0,duration:.35,ease:"back.out(1.6)"},1.7)
+  .from("#sale",{y:30,autoAlpha:0,duration:.5,ease:E},2.5)
+  .to("#sale-amt",{opacity:.25,duration:.5},3.1);
+tl.from("#s2a",{y:50,autoAlpha:0,duration:.6,ease:E},4.3)
+  .from("#s2b",{y:40,autoAlpha:0,duration:.6,ease:E},5.6);
+tl.from("#c-pill",{y:-30,autoAlpha:0,duration:.5,ease:E},7.5)
+  .from("#c-t1",{x:-60,autoAlpha:0,duration:.5,ease:E},7.9)
+  .from("#c-t2",{x:-60,autoAlpha:0,duration:.5,ease:E},10.0)
+  .from("#c-t3",{x:-60,autoAlpha:0,duration:.5,ease:E},12.0)
+  .from("#c-sold",{x:80,autoAlpha:0,duration:.5,ease:E},12.8)
+  .from("#c-lost",{x:80,autoAlpha:0,duration:.5,ease:E},14.4);
+tl.from("#m-list",{y:60,autoAlpha:0,duration:.5,ease:E},16.3)
+  .to("#m-btn",{scale:.94,backgroundColor:"#00BAF2",color:"#002E6E",duration:.15},17.45)
+  .to("#m-btn",{scale:1,duration:.2},17.6)
+  .from("#m-wa",{x:60,autoAlpha:0,duration:.5,ease:E},17.7);
+tl.from("#e-ban",{y:70,autoAlpha:0,duration:.6,ease:E},18.8)
+  .from("#e-sub",{x:-40,autoAlpha:0,duration:.4,ease:E},19.8)
+  .from("#e-b1",{y:20,autoAlpha:0,duration:.4,ease:E},20.4)
+  .from("#e-b2",{y:20,autoAlpha:0,duration:.4,ease:E},20.9);
+tl.from("#p-map",{x:-60,autoAlpha:0,duration:.5,ease:E},22.1)
+  .from(["#d1","#d2","#d3"],{scale:0,duration:.45,stagger:.2,ease:"back.out(1.7)"},22.5)
+  .from(["#live","#live-l"],{autoAlpha:0,duration:.3},23.3)
+  .from("#p-rep",{x:60,autoAlpha:0,duration:.5,ease:E},23.5)
+  .from("#p-line",{y:20,autoAlpha:0,duration:.4,ease:E},24.3);
+tl.from(".pvl",{x:-50,autoAlpha:0,duration:.35,stagger:.3,ease:E},26.3);
+tl.from("#e-logo",{y:40,autoAlpha:0,duration:.6,ease:E},28.4)
+  .from("#e-tag",{y:30,autoAlpha:0,duration:.6,ease:E},28.9)
+  .from("#e-sm",{autoAlpha:0,duration:.6},29.7);
+window.__timelines["main"]=tl;
+</script></body></html>

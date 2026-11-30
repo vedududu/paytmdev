@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<title>BlindSpot Cinematic</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+:root{--navy:#002E6E;--cyan:#00BAF2;--bad:#FF4D3D;--good:#19C37D;--ink:#EAF4FF;--mute:#7F97B2}
+body{margin:0;background:#02060f;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#0a1a33 0%,#02060f 70%)}
+.clip{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.bar{position:absolute;left:0;right:0;height:90px;background:#000;z-index:50}
+.bar.t{top:0}.bar.b{bottom:0}
+.big{font-size:150px;font-weight:800;letter-spacing:-2px;line-height:1.05;margin:0}
+.med{font-size:72px;font-weight:700;margin:0;line-height:1.15}
+.small{font-size:38px;color:var(--mute);letter-spacing:6px;text-transform:uppercase;margin:0;font-weight:600}
+.cy{color:var(--cyan)}.bd{color:var(--bad)}.gd{color:var(--good)}
+.card{background:#0d1c33;border:2px solid #1c3558;border-radius:26px;padding:34px 44px;text-align:left}
+.row{display:flex;gap:36px;align-items:stretch}
+.chip{font-size:44px;font-weight:700;padding:30px 40px;border-radius:22px;background:#0d1c33;border:2px solid var(--cyan);width:430px;text-align:left}
+.chip small{display:block;font-size:28px;color:var(--mute);font-weight:500;margin-top:8px}
+.tile{font-size:84px;font-weight:800;padding:34px 60px;border-radius:26px}
+.sold{background:#06291d;border:3px solid var(--good);color:var(--good)}
+.lost{background:#2e0d0b;border:3px solid var(--bad);color:var(--bad)}
+.btn{display:inline-block;background:var(--cyan);color:#fff;font-weight:800;font-size:56px;padding:24px 56px;border-radius:20px}
+.map{position:relative;width:760px;height:560px;border-radius:26px;background:#0b1830;border:2px solid #1c3558;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(18px)}
+.dot{position:absolute;width:26px;height:26px;border-radius:50%;background:#FF9F1C;box-shadow:0 0 30px #FF9F1C}
+.lab{position:absolute;font-size:30px;font-weight:700;color:#cfe3ff}
+li{list-style:none;font-size:46px;padding:12px 0;border-bottom:1px solid #1c3558}
+ul{margin:0;padding:0}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="30.5">
+
+<section id="s1" class="clip" data-start="0" data-duration="3.7">
+  <p id="s1a" class="med" style="color:var(--mute);font-weight:500">"Bhaiya, Pepsi Black hai?"</p>
+  <p id="s1b" class="big bd" style="font-size:230px;margin-top:30px">"Nahi hai."</p>
+</section>
+<section id="s2" class="clip" data-start="3.6" data-duration="3.5">
+  <p id="s2a" class="small">Recorded sales lost today</p>
+  <p id="s2b" class="big" style="font-size:300px">₹ <span class="bd">0</span></p>
+  <p id="s2c" class="med" style="color:var(--mute);font-weight:500">The sale disappears. Nobody counts it.</p>
+</section>
+<section id="s3" class="clip" data-start="7.0" data-duration="5.5">
+  <p id="s3t" class="small">BlindSpot · at the counter</p>
+  <div class="row" style="margin-top:50px">
+    <div id="c1" class="chip">Camera counts people<small>never faces</small></div>
+    <div id="c2" class="chip">Mic on only during a visit<small>audio deleted after reading</small></div>
+    <div id="c3" class="chip">Sarvam understands the ask<small>Wants: Pepsi Black</small></div>
+  </div>
+</section>
+<section id="s4" class="clip" data-start="12.4" data-duration="4.0">
+  <p class="small">Last customer</p>
+  <div class="row" style="margin-top:50px;align-items:center">
+    <div id="t1" class="tile sold">SOLD<div style="font-size:34px;font-weight:600;color:#9be3c4">Paytm payment ₹20 · Maggi</div></div>
+    <div id="t2" class="tile lost">NAHI THA<div style="font-size:34px;font-weight:600;color:#ffb1a8">No payment · Pepsi Black</div><div style="font-size:60px;margin-top:6px">₹40 lost</div></div>
+  </div>
+</section>
+<section id="s5" class="clip" data-start="16.3" data-duration="2.8">
+  <div class="row" style="align-items:center;gap:80px">
+    <div id="m1" class="card" style="width:720px"><p class="small" style="margin-bottom:10px">Kya stock karein</p>
+      <ul><li>Pepsi Black <span class="bd" style="float:right">₹40 lost</span></li><li>Maggi <span class="gd" style="float:right">sold</span></li></ul></div>
+    <div id="m2"><span class="btn">Order karo</span><p class="med" style="color:var(--mute);margin-top:26px;font-size:44px;font-weight:500">WhatsApp order to the distributor</p></div>
+  </div>
+</section>
+<section id="s6" class="clip" data-start="19.0" data-duration="3.1">
+  <div id="a1" class="card" style="background:linear-gradient(120deg,#002E6E,#0062B8);border-color:var(--cyan);width:1200px">
+    <p class="small" style="color:#bfe6ff">Event alert · Hindi voice (Sarvam Bulbul)</p>
+    <p class="med" style="margin-top:14px;font-size:84px">DY Patil match tomorrow, stock extra</p>
+    <p style="margin:26px 0 0"><span class="btn" style="font-size:44px">Match ka order</span></p></div>
+</section>
+<section id="s7" class="clip" data-start="22.0" data-duration="3.4">
+  <div class="row" style="align-items:center;gap:60px">
+    <div id="mp" class="map">
+      <div class="blob" style="left:300px;top:260px;width:260px;height:200px;background:#2a7de1;opacity:.9"></div>
+      <div class="blob" style="left:100px;top:80px;width:200px;height:160px;background:#1a5cb8;opacity:.8"></div>
+      <div class="blob" style="left:500px;top:90px;width:180px;height:150px;background:#3d93f0;opacity:.7"></div>
+      <div class="dot" style="left:420px;top:340px"></div>
+      <div class="lab" style="left:300px;top:450px">Vashi</div><div class="lab" style="left:110px;top:40px">Kharghar</div><div class="lab" style="left:560px;top:50px">Powai</div>
+    </div>
+    <div id="bg" class="card" style="width:760px"><p class="small" style="margin-bottom:12px">Brand Gap Report</p>
+      <p class="med" style="font-size:60px">Pepsi Black</p>
+      <p style="font-size:40px;margin:16px 0 0;color:var(--cyan);font-weight:700">Pepsi would pay to know this. New revenue for Paytm.</p></div>
+  </div>
+</section>
+<section id="s8" class="clip" data-start="25.3" data-duration="5.2">
+  <div id="pv" style="position:absolute;top:760px;left:0;right:0"><p class="med" style="font-size:54px">Count people, <span class="cy">never faces.</span></p>
+    <p class="small" style="margin-top:22px;font-size:32px;letter-spacing:3px">Mic only during a visit · Audio deleted after reading · Paytm sees area totals only</p></div>
+  <div id="end" style="position:absolute;top:170px;left:0;right:0"><p class="big cy" style="font-size:190px">BlindSpot</p>
+    <p class="med" style="margin-top:20px">sees the sales a shop never knew it missed.</p>
+    <p class="small" style="margin-top:50px;font-size:30px">Built for the Paytm Build for India AI Hackathon</p></div>
+</section>
+
+<div class="bar t"></div><div class="bar b"></div>
+
+<audio id="bed" data-start="0" data-duration="30.5" data-track-index="0" data-volume="0.13" src="assets/music/bed.mp3"></audio>
+<audio id="vo1" data-start="0.2" data-duration="3.33" data-track-index="3" data-volume="1" src="assets/vo/v1.wav"></audio>
+<audio id="vo2" data-start="3.7" data-duration="2.8" data-track-index="4" data-volume="1" src="assets/vo/v2.wav"></audio>
+<audio id="vo3" data-start="7.0" data-duration="5.15" data-track-index="5" data-volume="1" src="assets/vo/v3.wav"></audio>
+<audio id="vo4" data-start="12.4" data-duration="3.61" data-track-index="6" data-volume="1" src="assets/vo/v4.wav"></audio>
+<audio id="vo5" data-start="16.4" data-duration="2.37" data-track-index="7" data-volume="1" src="assets/vo/v5.wav"></audio>
+<audio id="vo6" data-start="19.1" data-duration="2.86" data-track-index="8" data-volume="1" src="assets/vo/v6.wav"></audio>
+<audio id="vo7" data-start="22.2" data-duration="3.03" data-track-index="9" data-volume="1" src="assets/vo/v7.wav"></audio>
+<audio id="vo8" data-start="26.6" data-duration="3.55" data-track-index="10" data-volume="1" src="assets/vo/v8.wav"></audio>
+<audio id="x1" data-start="1.9" data-duration="2" data-track-index="11" data-volume="0.8" src="assets/sfx/impactBell_heavy_000.ogg"></audio>
+<audio id="x2" data-start="13.5" data-duration="1" data-track-index="12" data-volume="0.6" src="assets/sfx/select_008.ogg"></audio>
+<audio id="x3" data-start="14.7" data-duration="1" data-track-index="13" data-volume="0.7" src="assets/sfx/error_005.ogg"></audio>
+<audio id="x4" data-start="26.6" data-duration="2" data-track-index="14" data-volume="0.5" src="assets/sfx/impactMetal_heavy_000.ogg"></audio>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+const IN=(s,t,y=40)=>tl.fromTo(s,{autoAlpha:0,y},{autoAlpha:1,y:0,duration:.7,ease:"power3.out"},t);
+[["#s1",3.45],["#s2",6.85],["#s3",12.25],["#s4",16.15],["#s5",18.9],["#s6",21.9],["#s7",25.2]].forEach(([s,t])=>tl.to(s,{autoAlpha:0,duration:.25},t));
+IN("#s1a",0.3);
+tl.fromTo("#s1b",{autoAlpha:0,scale:1.25},{autoAlpha:1,scale:1,duration:.5,ease:"power4.out"},1.9);
+IN("#s2a",3.7);IN("#s2b",4.0);IN("#s2c",5.0);
+IN("#s3t",7.0);IN("#c1",7.6);IN("#c2",8.9);IN("#c3",10.6);
+IN("#t1",12.6);IN("#t2",14.5);
+IN("#m1",16.4);IN("#m2",17.2);
+IN("#a1",19.1);
+IN("#mp",22.1);IN("#bg",23.4);
+tl.fromTo("#pv",{autoAlpha:0},{autoAlpha:1,duration:.5},25.4);
+tl.fromTo("#end",{autoAlpha:0,scale:.96},{autoAlpha:1,scale:1,duration:1,ease:"power2.out"},26.5);
+window.__timelines["main"]=tl;
+</script>
+</body></html>

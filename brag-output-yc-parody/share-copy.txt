@@ -1,0 +1,2 @@
+We built BlindSpot to solve a very serious problem: a shopkeeper says "nahi hai" and the lost sale is recorded nowhere.
+It counts people (never faces), hears the ask, and tells Paytm what Pepsi would pay to know. Built for the Paytm Build for India AI Hackathon.

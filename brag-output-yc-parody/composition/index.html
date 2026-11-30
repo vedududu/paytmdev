@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>BlindSpot</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family:"HindiFont"; src:url("assets/fonts/hindi.woff2") format("woff2"); font-weight:100 900; }
+  :root { --navy:#002E6E; --cyan:#0079B0; --ink:#102A43; --muted:#5B7083; --line:#DCE8F2; --good:#0E9F6E; --bad:#D92D20; }
+  body { margin:0; background:#F5F8FC; font-family:"Segoe UI","HindiFont",system-ui,sans-serif; color:var(--ink); }
+  #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#F5F8FC; }
+  .clip { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+  .mono { font-family:Consolas,"Courier New",monospace; }
+  .eyebrow { position:absolute; left:120px; top:90px; font-family:Consolas,monospace; font-size:30px; color:var(--muted); letter-spacing:.04em; }
+  .pill { position:absolute; left:120px; top:80px; background:var(--cyan); color:#fff; font-weight:700; font-size:28px; padding:8px 22px; border-radius:999px; letter-spacing:.05em; }
+  .h { position:absolute; left:120px; top:150px; font-size:64px; font-weight:800; color:var(--navy); letter-spacing:-.01em; }
+  .card { background:#fff; border:2px solid var(--line); border-radius:28px; box-shadow:0 4px 20px rgba(0,46,110,.08); }
+
+  /* S1 */
+  .bubble { position:absolute; font-size:76px; font-weight:700; padding:36px 56px; border-radius:48px; }
+  #b1 { left:120px; top:260px; background:#fff; border:3px solid var(--line); color:var(--ink); }
+  #b2 { right:120px; top:520px; background:var(--navy); color:#fff; }
+  #stamp { position:absolute; left:120px; top:800px; font-family:Consolas,monospace; font-size:52px; font-weight:700; color:var(--bad); border:4px solid var(--bad); padding:18px 36px; border-radius:12px; background:#FEF3F2; transform-origin:left center; }
+
+  /* S2 */
+  .tile { position:absolute; left:120px; width:1000px; height:150px; display:flex; align-items:center; gap:30px; padding:0 34px; box-sizing:border-box; }
+  .ic { width:74px; height:74px; border-radius:20px; background:#E3F7FE; color:var(--navy); font-weight:800; font-size:34px; display:flex; align-items:center; justify-content:center; font-family:Consolas,monospace; flex:none; }
+  .tl { font-size:28px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+  .tv { font-size:38px; font-weight:700; color:var(--ink); margin-top:4px; }
+  .res { position:absolute; left:1190px; width:610px; height:260px; box-sizing:border-box; padding:34px 40px; }
+  #sold { top:330px; border-color:var(--good); background:#ECFDF3; }
+  #lost { top:640px; border-color:var(--bad); background:#FEF3F2; }
+  .rt { font-size:56px; font-weight:800; }
+  .rs { font-size:30px; margin-top:12px; font-weight:600; }
+
+  /* S3 */
+  #kyaCard { left:120px; top:300px; width:820px; height:560px; position:absolute; padding:44px 50px; box-sizing:border-box; }
+  .row { display:flex; justify-content:space-between; align-items:center; font-size:42px; font-weight:700; padding:26px 0; border-bottom:2px solid #EEF2F6; }
+  #btn { position:absolute; left:120px; top:640px; width:820px; height:130px; }
+  #order { position:absolute; left:1010px; top:300px; width:790px; height:560px; padding:44px 50px; box-sizing:border-box; background:#E7FFDB; border-color:#B7E4A2; }
+  #cursor { position:absolute; width:46px; height:46px; left:700px; top:900px; }
+  .obtn { position:absolute; left:50px; right:50px; bottom:40px; height:130px; border-radius:24px; background:var(--cyan); color:#fff; font-weight:800; font-size:48px; display:flex; align-items:center; justify-content:center; }
+
+  /* S4 */
+  #ban { position:absolute; left:120px; top:230px; width:1680px; height:620px; border-radius:36px; background:linear-gradient(120deg,#002E6E 0%,#00468F 70%,#0062B8 100%); box-shadow:0 10px 30px rgba(0,46,110,.3); color:#fff; padding:60px 80px; box-sizing:border-box; }
+  .bb { position:absolute; bottom:60px; height:110px; border-radius:22px; background:var(--cyan); color:#fff; font-weight:800; font-size:46px; display:flex; align-items:center; justify-content:center; }
+
+  /* S5 */
+  #map { position:absolute; left:120px; top:240px; width:1020px; height:700px; background:#EAF2FA; border-radius:28px; overflow:hidden; }
+  .dot { position:absolute; border-radius:50%; background:var(--cyan); opacity:.75; }
+  .lab { position:absolute; font-size:36px; font-weight:800; color:var(--navy); }
+  #gap { position:absolute; left:1200px; top:240px; width:600px; height:700px; padding:44px 44px; box-sizing:border-box; }
+
+  /* S6 */
+  .pl { position:absolute; left:160px; font-size:84px; font-weight:800; color:var(--navy); letter-spacing:-.01em; }
+  .pl span { color:var(--cyan); font-family:Consolas,monospace; font-size:44px; margin-right:30px; vertical-align:middle; }
+
+  /* S7 */
+  #end { background:var(--navy); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="30">
+
+  <!-- S1 hook -->
+  <section id="s1" class="clip" data-start="0" data-duration="4.23">
+    <div class="eyebrow">kirana counter, 6:42 pm</div>
+    <div id="b1" class="bubble">Bhaiya, Pepsi Black hai?</div>
+    <div id="b2" class="bubble">Nahi hai.</div>
+    <div id="stamp">Sale: gone. Recorded: nowhere.</div>
+  </section>
+
+  <!-- S2 counter -->
+  <section id="s2" class="clip" data-start="4.23" data-duration="7.89">
+    <div class="pill">1 · COUNTER</div>
+    <div class="h">Every visit, counted. Every ask, heard.</div>
+    <div id="t1" class="tile card" style="top:300px"><div class="ic">1</div><div><div class="tl">Camera</div><div class="tv">Counts people, never faces</div></div></div>
+    <div id="t2" class="tile card" style="top:480px"><div class="ic">2</div><div><div class="tl">Mic · on only during a visit</div><div class="tv">"Bhaiya, Pepsi Black hai?"</div></div></div>
+    <div id="t3" class="tile card" style="top:660px"><div class="ic">3</div><div><div class="tl">Sarvam understood</div><div class="tv">Wants: Pepsi Black</div></div></div>
+    <div id="sold" class="res card"><div class="rt" style="color:var(--good)">SOLD</div><div class="rs" style="color:var(--good)">Paytm payment received ₹20</div></div>
+    <div id="lost" class="res card"><div class="rt" style="color:var(--bad)">NAHI THA</div><div class="rs" style="color:var(--bad)">No payment · ₹40 lost</div></div>
+  </section>
+
+  <!-- S3 merchant -->
+  <section id="s3" class="clip" data-start="12.12" data-duration="3.69">
+    <div class="pill">2 · MERCHANT</div>
+    <div class="h">Kya stock karein</div>
+    <div id="kyaCard" class="card">
+      <div class="row"><span>Pepsi Black</span><span class="mono" style="color:var(--bad)">₹40 lost</span></div>
+      <div class="row" style="color:var(--muted);font-size:32px;border:none">Cold drinks · restock first</div>
+    </div>
+    <div id="btn" class="bb" style="left:170px;width:720px;bottom:auto;top:700px;">Order karo</div>
+    <div id="order" class="card">
+      <div style="font-size:28px;font-weight:700;color:#4A7A3B;letter-spacing:.06em">WHATSAPP · DISTRIBUTOR</div>
+      <div style="font-size:46px;font-weight:700;margin-top:30px;line-height:1.3">Order draft:<br><span class="mono">Pepsi Black x 6</span></div>
+      <div style="font-size:30px;color:var(--muted);margin-top:30px">Customers asked, we did not have it.</div>
+    </div>
+  </section>
+
+  <!-- S4 event -->
+  <section id="s4" class="clip" data-start="15.81" data-duration="4.73">
+    <div class="pill">EVENT ALERT</div>
+    <div id="ban">
+      <div style="font-size:64px;font-weight:800">DY Patil match tomorrow, stock extra</div>
+      <div class="mono" style="font-size:32px;margin-top:20px;color:#BFE9FB">IPL match · DY Patil Stadium, Nerul · tomorrow, 7:30 PM · 45,000 crowd</div>
+      <div id="hindi" style="font-size:44px;margin-top:50px;line-height:1.5;font-weight:600">नमस्ते! कल शाम डी वाई पाटिल स्टेडियम में आई पी एल मैच है, पैंतालीस हज़ार लोग आएँगे।</div>
+      <div class="bb" id="bb1" style="left:80px;width:420px;">Suno</div>
+      <div class="bb" id="bb2" style="left:540px;width:560px;">Match ka order</div>
+    </div>
+  </section>
+
+  <!-- S5 paytm -->
+  <section id="s5" class="clip" data-start="20.54" data-duration="3.68">
+    <div class="pill">3 · PAYTM VIEW</div>
+    <div class="h">Area demand map</div>
+    <div id="map">
+      <div class="dot" style="left:140px;top:120px;width:150px;height:150px"></div>
+      <div class="dot" style="left:200px;top:180px;width:80px;height:80px;background:#0090C8"></div>
+      <div class="dot" style="left:620px;top:420px;width:200px;height:200px"></div>
+      <div class="dot" style="left:300px;top:460px;width:110px;height:110px"></div>
+      <div class="dot" style="left:700px;top:120px;width:120px;height:120px"></div>
+      <div class="lab" style="left:130px;top:70px">Vashi</div>
+      <div class="lab" style="left:620px;top:630px">Kharghar</div>
+      <div class="lab" style="left:690px;top:70px">Powai</div>
+      <div id="live" style="position:absolute;left:236px;top:216px;width:34px;height:34px;border-radius:50%;background:#FF8A00;box-shadow:0 0 0 10px rgba(255,138,0,.3)"></div>
+      <div id="livet" class="mono" style="position:absolute;left:290px;top:216px;font-size:28px;font-weight:700;color:#B85A00">LIVE</div>
+    </div>
+    <div id="gap" class="card">
+      <div style="font-size:28px;font-weight:700;color:var(--muted);letter-spacing:.06em">BRAND GAP REPORT</div>
+      <div style="font-size:64px;font-weight:800;color:var(--navy);margin-top:16px">Pepsi Black</div>
+      <div style="font-size:40px;font-weight:600;margin-top:40px;line-height:1.35;color:var(--ink)">Pepsi would pay to know this.</div>
+      <div style="font-size:40px;font-weight:800;margin-top:24px;line-height:1.35;color:var(--cyan)">New revenue for Paytm.</div>
+    </div>
+  </section>
+
+  <!-- S6 privacy -->
+  <section id="s6" class="clip" data-start="24.22" data-duration="3.28">
+    <div class="eyebrow">privacy, stated plainly</div>
+    <div id="p1" class="pl" style="top:230px"><span>01</span>Count people, never faces.</div>
+    <div id="p2" class="pl" style="top:410px"><span>02</span>Mic only during a visit.</div>
+    <div id="p3" class="pl" style="top:590px"><span>03</span>Audio deleted after reading.</div>
+    <div id="p4" class="pl" style="top:770px"><span>04</span>Paytm sees area totals only.</div>
+  </section>
+
+  <!-- S7 end -->
+  <section id="end" class="clip" data-start="27.5" data-duration="2.5">
+    <div id="e1" style="position:absolute;left:0;width:1920px;top:290px;text-align:center;font-size:170px;font-weight:800;color:#fff;letter-spacing:-.02em">BlindSpot</div>
+    <div id="e2" style="position:absolute;left:160px;width:1600px;top:530px;text-align:center;font-size:60px;font-weight:600;color:#BFE9FB;line-height:1.3">Sees the sales a shop never knew it missed.</div>
+    <div id="e3" class="mono" style="position:absolute;left:0;width:1920px;top:800px;text-align:center;font-size:34px;color:#7FD6F7">Built for the Paytm Build for India AI Hackathon</div>
+  </section>
+
+  <!-- audio -->
+  <audio id="bed" data-start="0" data-duration="30" data-track-index="1" data-volume="0.14" src="assets/music/bed.mp3"></audio>
+  <audio id="v1" data-start="0.3" data-duration="3.82" data-track-index="2" data-volume="1" src="assets/vo/v1.wav"></audio>
+  <audio id="v2" data-start="4.6" data-duration="7.11" data-track-index="3" data-volume="1" src="assets/vo/v2.wav"></audio>
+  <audio id="v3" data-start="12.25" data-duration="3.31" data-track-index="4" data-volume="1" src="assets/vo/v3.wav"></audio>
+  <audio id="v4" data-start="15.95" data-duration="4.38" data-track-index="5" data-volume="1" src="assets/vo/v4.wav"></audio>
+  <audio id="v5" data-start="20.65" data-duration="3.54" data-track-index="6" data-volume="1" src="assets/vo/v5.wav"></audio>
+  <audio id="v6" data-start="24.35" data-duration="3.65" data-track-index="7" data-volume="1" src="assets/vo/v6.wav"></audio>
+  <audio id="x1" data-start="1.7" data-duration="0.06" data-track-index="8" data-volume="0.5" src="assets/sfx/click2.wav"></audio>
+  <audio id="x2" data-start="2.55" data-duration="0.17" data-track-index="9" data-volume="0.6" src="assets/sfx/thud.wav"></audio>
+  <audio id="x3" data-start="8.1" data-duration="0.4" data-track-index="10" data-volume="0.5" src="assets/sfx/switch10.wav"></audio>
+  <audio id="x4" data-start="9.7" data-duration="0.17" data-track-index="11" data-volume="0.6" src="assets/sfx/thud.wav"></audio>
+  <audio id="x5" data-start="13.6" data-duration="0.06" data-track-index="12" data-volume="0.5" src="assets/sfx/click2.wav"></audio>
+  <audio id="x6" data-start="21.4" data-duration="0.06" data-track-index="13" data-volume="0.4" src="assets/sfx/rollover2.wav"></audio>
+  <audio id="x7" data-start="27.6" data-duration="1.48" data-track-index="14" data-volume="0.4" src="assets/sfx/bell.wav"></audio>
+</div>
+
+<script>
+  const tl = gsap.timeline({ paused: true });
+  const IN = 0.35;
+  function pop(sel, t, vars) { tl.fromTo(sel, Object.assign({ opacity:0, y:30 }, vars||{}), { opacity:1, y:0, x:0, duration:IN, ease:"power3.out" }, t); }
+
+  // S1 (0-4.23)
+  tl.fromTo("#b1", {opacity:0, x:-60}, {opacity:1, x:0, duration:IN, ease:"power3.out"}, 0.4);
+  tl.fromTo("#b2", {opacity:0, x:60}, {opacity:1, x:0, duration:IN, ease:"power3.out"}, 1.7);
+  tl.fromTo("#stamp", {opacity:0, scale:1.5, rotation:-4}, {opacity:1, scale:1, rotation:-2, duration:0.25, ease:"power4.in"}, 2.55);
+
+  // S2 (4.23-12.12)
+  tl.fromTo("#s2 .pill,#s2 .h", {opacity:0, y:20}, {opacity:1, y:0, duration:IN}, 4.35);
+  pop("#t1", 4.9); pop("#t2", 5.9); pop("#t3", 7.0);
+  tl.fromTo("#sold", {opacity:0, x:60}, {opacity:1, x:0, duration:IN, ease:"power3.out"}, 8.1);
+  tl.fromTo("#lost", {opacity:0, x:60}, {opacity:1, x:0, duration:IN, ease:"power3.out"}, 9.7);
+  tl.fromTo("#lost", {scale:1}, {scale:1.04, duration:0.3, yoyo:true, repeat:1, ease:"sine.inOut"}, 10.1);
+
+  // S3 (12.12-15.81)
+  tl.fromTo("#s3 .pill,#s3 .h", {opacity:0, y:20}, {opacity:1, y:0, duration:IN}, 12.2);
+  pop("#kyaCard", 12.3); pop("#btn", 12.6);
+  tl.fromTo("#btn", {scale:1}, {scale:0.94, duration:0.12, yoyo:true, repeat:1}, 13.55);
+  tl.fromTo("#order", {opacity:0, x:80}, {opacity:1, x:0, duration:0.4, ease:"power3.out"}, 13.7);
+
+  // S4 (15.81-20.54)
+  tl.fromTo("#s4 .pill", {opacity:0}, {opacity:1, duration:IN}, 15.9);
+  tl.fromTo("#ban", {opacity:0, y:40}, {opacity:1, y:0, duration:0.4, ease:"power3.out"}, 15.95);
+  tl.fromTo("#hindi", {opacity:0}, {opacity:1, duration:0.5}, 16.5);
+  pop("#bb1", 18.2); pop("#bb2", 19.0);
+
+  // S5 (20.54-24.22)
+  tl.fromTo("#s5 .pill,#s5 .h", {opacity:0, y:20}, {opacity:1, y:0, duration:IN}, 20.6);
+  tl.fromTo("#map", {opacity:0}, {opacity:1, duration:0.3}, 20.7);
+  tl.fromTo("#map .dot", {scale:0}, {scale:1, duration:0.4, stagger:0.1, ease:"back.out(1.6)"}, 20.9);
+  tl.fromTo("#map .lab,#live,#livet", {opacity:0}, {opacity:1, duration:0.3, stagger:0.08}, 21.3);
+  tl.fromTo("#gap", {opacity:0, x:60}, {opacity:1, x:0, duration:0.4, ease:"power3.out"}, 22.0);
+
+  // S6 (24.22-28)
+  tl.fromTo("#s6 .eyebrow", {opacity:0}, {opacity:1, duration:IN}, 24.3);
+  pop("#p1", 24.3); pop("#p2", 25.0); pop("#p3", 25.7); pop("#p4", 26.3);
+
+  // S7 (28-30)
+  tl.fromTo("#e1", {opacity:0, y:30}, {opacity:1, y:0, duration:0.4, ease:"power3.out"}, 27.55);
+  tl.fromTo("#e2", {opacity:0}, {opacity:1, duration:0.4}, 27.8);
+  tl.fromTo("#e3", {opacity:0}, {opacity:1, duration:0.4}, 28.1);
+  tl.set("#bed", {volume:0.14}, 0); tl.to("#bed", {volume:0.28, duration:0.4}, 27.5);
+
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

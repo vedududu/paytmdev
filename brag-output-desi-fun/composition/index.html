@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>BlindSpot Desi Fun</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+:root{--cream:#FFF4DC;--navy:#002E6E;--cyan:#00BAF2;--ink:#102A43;--good:#0E9F6E;--bad:#D92D20;--gold:#FFB300;--muted:#4A5F73}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);font-family:"Segoe UI","Trebuchet MS",Arial,sans-serif;color:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--cream)}
+.clip{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;background:
+ radial-gradient(circle at 20% 15%,#FFE7A8 0,transparent 45%),radial-gradient(circle at 85% 90%,#CDEFFB 0,transparent 40%),var(--cream)}
+.abs{position:absolute}
+.cap{position:absolute;left:0;width:1920px;text-align:center;font-size:56px;font-weight:800;color:var(--navy)}
+.cap small{display:block;font-size:34px;font-weight:600;color:var(--muted);margin-top:8px}
+/* awning */
+.awning{position:absolute;left:0;top:0;width:1920px;height:130px;background:repeating-linear-gradient(90deg,var(--bad) 0 120px,#fff 120px 240px)}
+.scallop{position:absolute;left:0;top:130px;width:1920px;height:40px;background:radial-gradient(circle at 60px 0,var(--bad) 0 58px,transparent 60px) 0 0/240px 40px repeat-x}
+.shelf{position:absolute;left:120px;width:1680px;height:16px;background:#8B5A2B;border-radius:6px}
+.bottle{position:absolute;width:56px;border-radius:14px 14px 6px 6px}
+.bubble{position:absolute;padding:28px 40px;border-radius:36px;font-size:64px;font-weight:800;line-height:1.15;box-shadow:0 10px 0 rgba(0,0,0,.12)}
+.av{position:absolute;width:190px;height:190px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.15)}
+.tile{position:absolute;width:420px;height:230px;background:#fff;border-radius:28px;padding:28px;border:4px solid #DCE8F2;box-shadow:0 8px 0 #DCE8F2}
+.tile .t{font-size:28px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.tile .v{font-size:42px;font-weight:800;color:var(--ink);margin-top:10px;line-height:1.15}
+.res{position:absolute;width:760px;height:200px;border-radius:32px;padding:30px 40px;font-size:48px;font-weight:800}
+.res b{display:block;font-size:88px;line-height:1}
+.card{position:absolute;background:#fff;border-radius:32px;border:4px solid #DCE8F2;box-shadow:0 10px 0 #DCE8F2}
+.btn{position:absolute;border-radius:22px;font-weight:800;color:#fff;background:var(--cyan);text-align:center}
+.dot{position:absolute;border-radius:50%}
+.chip{position:absolute;width:800px;height:210px;background:#fff;border-radius:32px;border:4px solid #DCE8F2;box-shadow:0 10px 0 #DCE8F2;padding:34px 44px;font-size:50px;font-weight:800;color:var(--navy);line-height:1.2}
+.chip i{display:block;font-style:normal;font-size:30px;color:var(--muted);font-weight:600;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="30">
+
+<!-- S1 hook -->
+<section id="s1" class="clip" data-start="0" data-duration="4.0">
+  <div class="bg"></div>
+  <div class="awning"></div><div class="scallop"></div>
+  <div class="abs" style="left:0;top:960px;width:1920px;height:120px;background:#8B5A2B"></div>
+  <div class="shelf" style="top:420px"></div><div class="shelf" style="top:640px"></div>
+  <div class="bottle" style="left:200px;top:320px;height:100px;background:#1B2A5A"></div>
+  <div class="bottle" style="left:290px;top:320px;height:100px;background:#1B2A5A"></div>
+  <div class="bottle" style="left:1500px;top:320px;height:100px;background:var(--gold)"></div>
+  <div class="bottle" style="left:1590px;top:320px;height:100px;background:var(--bad)"></div>
+  <div class="bottle" style="left:1680px;top:540px;height:100px;background:var(--good)"></div>
+  <div class="bottle" style="left:200px;top:540px;height:100px;background:var(--cyan)"></div>
+  <div id="av1" class="av" style="left:230px;top:740px;background:#00688F">Grahak</div>
+  <div id="av2" class="av" style="left:1500px;top:740px;background:var(--navy)">Bhaiya</div>
+  <div id="b1" class="bubble" style="left:150px;top:230px;background:#fff;color:var(--navy);width:900px">Bhaiya, Pepsi Black hai?</div>
+  <div id="b2" class="bubble" style="left:1000px;top:500px;background:var(--bad);color:#fff">Nahi hai.</div>
+  <div id="rs" class="abs" style="left:1280px;top:640px;font-size:110px;font-weight:900;color:var(--good)">&#8377;40</div>
+  <div id="stamp" class="abs" style="left:380px;top:860px;width:1160px;text-align:center;font-size:62px;font-weight:900;color:var(--bad);border:8px solid var(--bad);border-radius:22px;padding:6px 20px;background:var(--cream)">Sale gaya. Kisi ko pata nahi.</div>
+</section>
+
+<!-- S2 counter -->
+<section id="s2" class="clip" data-start="4.0" data-duration="8.0">
+  <div class="bg"></div>
+  <div id="cap2" class="cap" style="top:50px">BlindSpot at the counter<small>Chehre nahi, sirf log gine jaate hain</small></div>
+  <div id="t1" class="tile" style="left:110px;top:260px"><div class="t">CAMERA</div><div class="v">People counted, never faces</div></div>
+  <div id="t2" class="tile" style="left:550px;top:260px"><div class="t">MIC</div><div class="v">Listens only during a visit</div></div>
+  <div id="t3" class="tile" style="left:990px;top:260px"><div class="t">SARVAM</div><div class="v">Understands the ask</div></div>
+  <div id="t4" class="tile" style="left:1430px;top:260px"><div class="t">PAYTM PAYMENT</div><div class="v">Payment received</div></div>
+  <div id="sold" class="res" style="left:130px;top:620px;background:#ECFDF3;border:6px solid var(--good);color:var(--good)">Maggi<b>SOLD</b></div>
+  <div id="lost" class="res" style="left:1030px;top:620px;background:#FEF3F2;border:6px solid var(--bad);color:var(--bad)">Pepsi Black<b>LOST &#8377;40</b></div>
+  <div id="c2" class="cap" style="top:900px;font-size:48px">Paytm aaya = SOLD. "Nahi hai" = LOST.</div>
+</section>
+
+<!-- S3 merchant -->
+<section id="s3" class="clip" data-start="12.0" data-duration="3.9">
+  <div class="bg"></div>
+  <div class="cap" style="top:60px">Merchant tab<small>Dukaan ka munshi, ab app mein</small></div>
+  <div id="list" class="card" style="left:150px;top:260px;width:900px;height:560px;padding:44px 50px">
+    <div style="font-size:56px;font-weight:900;color:var(--navy)">Kya stock karein</div>
+    <div id="row" style="margin-top:40px;border-top:3px solid #EEF2F6;padding-top:36px;display:flex;justify-content:space-between;font-size:54px;font-weight:800"><span>Pepsi Black</span><span style="color:var(--bad)">&#8377;40 lost</span></div>
+    <div id="ok" class="btn" style="left:50px;top:400px;width:520px;height:110px;line-height:110px;font-size:52px;background:var(--navy)">Order karo</div>
+  </div>
+  <div id="wa" class="card" style="left:1150px;top:300px;width:620px;height:420px;background:#DCF8C6;border-color:#B7E4A0;box-shadow:0 10px 0 #B7E4A0;padding:40px;font-size:40px;font-weight:700;color:var(--ink)">
+    <div style="font-size:30px;color:var(--muted);margin-bottom:14px">WhatsApp &middot; Distributor</div>Namaste! Order: Pepsi Black. Draft ready, ek tap mein bhejo.</div>
+</section>
+
+<!-- S4 match alert -->
+<section id="s4" class="clip" data-start="15.9" data-duration="3.3">
+  <div class="bg"></div>
+  <div id="ban" class="abs" style="left:160px;top:210px;width:1600px;height:640px;border-radius:44px;background:linear-gradient(120deg,#002E6E 0%,#00468F 70%,#0062B8 100%);padding:60px 80px;color:#fff;box-shadow:0 14px 0 rgba(0,46,110,.25)">
+    <div style="font-size:34px;font-weight:700;color:#CDEFFB">IPL match &middot; DY Patil Stadium, Nerul &middot; tomorrow, 7:30 PM</div>
+    <div style="font-size:92px;font-weight:900;margin-top:24px;line-height:1.05">Kal match hai.<br>Stock extra!</div>
+    <div style="font-size:44px;font-weight:600;margin-top:28px;color:#fff">नमस्ते! कल शाम डी वाई पाटिल स्टेडियम में आई पी एल मैच है</div>
+    <div id="suno" class="btn" style="left:80px;top:520px;width:300px;height:80px;line-height:80px;font-size:38px">Suno (Hindi voice)</div>
+    <div id="mko" class="btn" style="left:410px;top:520px;width:340px;height:80px;line-height:80px;font-size:38px;background:#fff;color:var(--navy)">Match ka order</div>
+  </div>
+</section>
+
+<!-- S5 paytm view -->
+<section id="s5" class="clip" data-start="19.2" data-duration="3.6">
+  <div class="bg"></div>
+  <div class="cap" style="top:50px">Paytm view<small>Area demand map</small></div>
+  <div id="map" class="card" style="left:110px;top:240px;width:960px;height:720px;background:#E6F1F8;overflow:hidden">
+    <div class="dot" id="d1" style="left:230px;top:200px;width:90px;height:90px;background:var(--bad)"></div>
+    <div class="abs" style="left:150px;top:300px;font-size:44px;font-weight:800;color:var(--navy)">Vashi</div>
+    <div class="dot" id="d2" style="left:640px;top:420px;width:70px;height:70px;background:var(--gold)"></div>
+    <div class="abs" style="left:560px;top:500px;font-size:44px;font-weight:800;color:var(--navy)">Kharghar</div>
+    <div class="dot" id="d3" style="left:600px;top:130px;width:60px;height:60px;background:var(--cyan)"></div>
+    <div class="abs" style="left:560px;top:200px;font-size:44px;font-weight:800;color:var(--navy)">Powai</div>
+    <div class="dot" id="live" style="left:330px;top:540px;width:56px;height:56px;background:#FF7A00;border:6px solid #fff"></div>
+    <div class="abs" style="left:240px;top:610px;font-size:36px;font-weight:800;color:#C25500">LIVE shop</div>
+  </div>
+  <div id="bgr" class="card" style="left:1150px;top:280px;width:670px;height:600px;padding:44px">
+    <div style="font-size:30px;font-weight:800;color:var(--muted)">BRAND GAP REPORT</div>
+    <div style="font-size:72px;font-weight:900;color:var(--navy);margin-top:12px">Pepsi Black</div>
+    <div style="font-size:46px;font-weight:700;margin-top:30px;line-height:1.25">Pepsi would pay to know this. <span style="color:var(--good)">New revenue for Paytm.</span></div>
+  </div>
+</section>
+
+<!-- S6 privacy -->
+<section id="s6" class="clip" data-start="22.8" data-duration="3.9">
+  <div class="bg"></div>
+  <div class="cap" style="top:60px">Privacy pehle<small>Aapki dukaan, aapka data</small></div>
+  <div id="p1" class="chip" style="left:150px;top:260px">Count people, never faces<i>Camera</i></div>
+  <div id="p2" class="chip" style="left:970px;top:260px">Mic only during a visit<i>Mic</i></div>
+  <div id="p3" class="chip" style="left:150px;top:520px">Audio deleted after reading<i>Sarvam</i></div>
+  <div id="p4" class="chip" style="left:970px;top:520px">Paytm sees area totals only<i>Paytm</i></div>
+</section>
+
+<!-- S7 end card -->
+<section id="s7" class="clip" data-start="26.7" data-duration="3.3">
+  <div class="bg" style="background:radial-gradient(circle at 50% 40%,#FFE7A8 0,var(--cream) 60%)"></div>
+  <div id="logo" class="abs" style="left:0;top:250px;width:1920px;text-align:center;font-size:190px;font-weight:900;color:var(--navy)">BlindSpot</div>
+  <div id="tag" class="abs" style="left:160px;top:500px;width:1600px;text-align:center;font-size:62px;font-weight:800;color:var(--ink)">Sees the sales a shop never knew it missed.</div>
+  <div id="hk" class="abs" style="left:160px;top:720px;width:1600px;text-align:center;font-size:40px;font-weight:700;color:var(--muted)">Built for the Paytm Build for India AI Hackathon</div>
+</section>
+
+<audio id="music" data-start="0" data-duration="30" data-track-index="0" data-volume="0.16" src="assets/music/bed.mp3"></audio>
+<audio id="vo1" data-start="0.2" data-duration="3.7" data-track-index="1" data-volume="1" src="assets/vo/vo1.wav"></audio>
+<audio id="vo2" data-start="4.2" data-duration="7.5" data-track-index="1" data-volume="1" src="assets/vo/vo2.wav"></audio>
+<audio id="vo3" data-start="12.1" data-duration="3.4" data-track-index="1" data-volume="1" src="assets/vo/vo3.wav"></audio>
+<audio id="vo4" data-start="16.0" data-duration="3.0" data-track-index="1" data-volume="1" src="assets/vo/vo4.wav"></audio>
+<audio id="vo5" data-start="19.3" data-duration="3.3" data-track-index="1" data-volume="1" src="assets/vo/vo5.wav"></audio>
+<audio id="vo6" data-start="22.9" data-duration="3.8" data-track-index="1" data-volume="1" src="assets/vo/vo6.wav"></audio>
+<audio id="vo7" data-start="26.8" data-duration="3.1" data-track-index="1" data-volume="1" src="assets/vo/vo7.wav"></audio>
+<audio id="x1" data-start="0.45" data-duration="1" data-track-index="2" data-volume="0.5" src="assets/sfx/drop_001.ogg"></audio>
+<audio id="x2" data-start="1.5" data-duration="1" data-track-index="2" data-volume="0.4" src="assets/sfx/error_005.ogg"></audio>
+<audio id="x3" data-start="2.6" data-duration="1" data-track-index="2" data-volume="0.6" src="assets/sfx/impactWood_light_000.ogg"></audio>
+<audio id="x4" data-start="8.6" data-duration="1" data-track-index="2" data-volume="0.5" src="assets/sfx/chip-lay-1.ogg"></audio>
+<audio id="x5" data-start="9.5" data-duration="1" data-track-index="2" data-volume="0.4" src="assets/sfx/error_005.ogg"></audio>
+<audio id="x6" data-start="14.0" data-duration="1" data-track-index="2" data-volume="0.5" src="assets/sfx/click_001.ogg"></audio>
+<audio id="x7" data-start="16.4" data-duration="1" data-track-index="2" data-volume="0.5" src="assets/sfx/card-place-1.ogg"></audio>
+<audio id="x8" data-start="20.4" data-duration="1" data-track-index="2" data-volume="0.5" src="assets/sfx/chips-collide-1.ogg"></audio>
+<audio id="x9" data-start="26.9" data-duration="1" data-track-index="2" data-volume="0.6" src="assets/sfx/impactSoft_medium_000.ogg"></audio>
+</div>
+
+<script>
+const tl = gsap.timeline({ paused: true });
+const pop = (sel, t, from) => tl.fromTo(sel, Object.assign({autoAlpha:0, scale:.85}, from||{}), {autoAlpha:1, scale:1, duration:.4, ease:"back.out(1.6)"}, t);
+const out = (sel, t) => tl.to(sel, {autoAlpha:0, duration:.25, ease:"power1.in"}, t);
+
+// S1 (0-4)
+pop("#av1",.2); pop("#av2",.3);
+tl.fromTo("#b1",{autoAlpha:0,x:-60},{autoAlpha:1,x:0,duration:.45,ease:"power3.out"},.4);
+tl.fromTo("#b2",{autoAlpha:0,x:60},{autoAlpha:1,x:0,duration:.4,ease:"power3.out"},1.5);
+tl.fromTo("#rs",{autoAlpha:0,y:0},{autoAlpha:1,duration:.2},1.9);
+tl.to("#rs",{y:-380,x:260,rotation:20,autoAlpha:0,duration:.9,ease:"power2.in"},2.3);
+tl.fromTo("#stamp",{autoAlpha:0,scale:1.6,rotation:-4},{autoAlpha:1,scale:1,rotation:-3,duration:.3,ease:"power4.out"},2.2);
+
+// S2 (4-12)
+tl.fromTo("#cap2",{autoAlpha:0,y:-30},{autoAlpha:1,y:0,duration:.4},4.1);
+["#t1","#t2","#t3","#t4"].forEach((s,i)=>tl.fromTo(s,{autoAlpha:0,y:50},{autoAlpha:1,y:0,duration:.45,ease:"back.out(1.5)"},5.0+i*0.9));
+pop("#sold",8.5);
+pop("#lost",9.4);
+tl.fromTo("#c2",{autoAlpha:0},{autoAlpha:1,duration:.3},9.8);
+
+// S3 (12-15.9)
+tl.fromTo("#s3 .cap",{autoAlpha:0,y:-30},{autoAlpha:1,y:0,duration:.4},12.1);
+tl.fromTo("#list",{autoAlpha:0,x:-80},{autoAlpha:1,x:0,duration:.5,ease:"power3.out"},12.3);
+tl.to("#ok",{scale:.92,duration:.1,yoyo:true,repeat:1},14.0);
+tl.fromTo("#wa",{autoAlpha:0,x:80},{autoAlpha:1,x:0,duration:.5,ease:"power3.out"},14.2);
+
+// S4 (15.9-19.2)
+tl.fromTo("#ban",{autoAlpha:0,y:80},{autoAlpha:1,y:0,duration:.5,ease:"power3.out"},16.1);
+tl.fromTo("#suno",{scale:1},{scale:1.08,duration:.3,yoyo:true,repeat:1},17.4);
+tl.fromTo("#mko",{scale:1},{scale:1.08,duration:.3,yoyo:true,repeat:1},18.0);
+
+// S5 (19.2-22.8)
+tl.fromTo("#s5 .cap",{autoAlpha:0},{autoAlpha:1,duration:.4},19.3);
+tl.fromTo("#map",{autoAlpha:0,x:-60},{autoAlpha:1,x:0,duration:.5,ease:"power3.out"},19.4);
+["#d1","#d2","#d3","#live"].forEach((s,i)=>pop(s,19.9+i*0.3));
+tl.fromTo("#bgr",{autoAlpha:0,x:60},{autoAlpha:1,x:0,duration:.5,ease:"power3.out"},20.4);
+
+// S6 (22.8-26.7)
+tl.fromTo("#s6 .cap",{autoAlpha:0},{autoAlpha:1,duration:.4},22.9);
+["#p1","#p2","#p3","#p4"].forEach((s,i)=>pop(s,23.2+i*0.7));
+
+// S7 (26.7-30)
+pop("#logo",26.9,{scale:.6});
+tl.fromTo("#tag",{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.4},27.3);
+tl.fromTo("#hk",{autoAlpha:0},{autoAlpha:1,duration:.4},27.9);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+Every "nahi hai" at a kirana counter is a sale nobody recorded. BlindSpot sees it: camera counts people (never faces), mic listens only during a visit, Sarvam understands the ask, Paytm payment = SOLD, "nahi hai" = LOST. Built for the Paytm Build for India AI Hackathon.
+Music: Sascha Ende, ende.app (CC BY 4.0)

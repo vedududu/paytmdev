@@ -1,0 +1,4 @@
+BlindSpot sees the sales a shop never knew it missed.
+Camera counts people (never faces), the mic listens only during a visit, Sarvam understands the ask, and Paytm payments separate SOLD from LOST. Merchants get "Order karo"; Paytm gets area demand and a Brand Gap Report.
+Built for the Paytm Build for India AI Hackathon.
+#PaytmBuildForIndia #BlindSpot
